@@ -74,16 +74,16 @@ export default function CoachProfile() {
             {/* LEFT: CONTENT */}
             <div className="w-full min-w-0 order-2 lg:order-1 [container-type:inline-size]">
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
+                initial={{ x: -36 }}
+                animate={{ x: 0 }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Link to="/coaches" className="inline-flex items-center gap-2 text-[var(--color-gold-primary)] font-black uppercase tracking-widest text-[10px] mb-8 hover:translate-x-[-10px] transition-transform">
                   <ArrowLeft size={14} /> Back to Coaches
                 </Link>
                 <span className="text-[var(--color-gold-primary)] font-black tracking-[0.5em] uppercase text-xs block mb-4">ELITE MENTOR</span>
                 <h1 className="font-black uppercase mb-6 leading-[1.15] text-[var(--text-primary)] [overflow-wrap:anywhere]"
-                  style={{ fontSize: coach.id === "gaalla-venkatesh" ? "clamp(1.5rem, 10cqw, 5rem)" : coach.name.split(' ').some((part) => part.length > 10) ? "clamp(1.25rem, 8cqw, 4rem)" : "clamp(2rem, 12cqw, 6rem)" }}
+                  style={{ fontSize: coach.id === "gaalla-venkatesh" ? "clamp(1.35rem, 8cqw, 4rem)" : coach.name.split(' ').some((part) => part.length > 10) ? "clamp(1.1rem, 5.5cqw, 3rem)" : "clamp(1.75rem, 10cqw, 5rem)" }}
                 >
                   {coach.id === "gaalla-venkatesh" ? (
                     <><span className="block whitespace-nowrap">Gaalla</span><span className="block whitespace-nowrap text-[var(--color-gold-primary)] italic">Venkatesh</span></>
@@ -114,21 +114,19 @@ export default function CoachProfile() {
             {/* RIGHT: PORTRAIT */}
             <div className="w-full min-w-0 order-1 lg:order-2">
               <motion.div
-                initial={{ opacity: 0, scale: 0.9, x: 50 }}
-                animate={{ opacity: 1, scale: 1, x: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
+                initial={{ scale: 0.97, x: 36 }}
+                animate={{ scale: 1, x: 0 }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className="relative"
               >
-                {/* Image Ornament */}
-                <div className="absolute -inset-4 border border-[var(--color-gold-primary)]/20 -z-10 translate-x-4 translate-y-4" />
-                
-                <div className="relative z-10 aspect-[4/5] overflow-hidden bg-black border border-[var(--border-light)]">
+                <div className="relative z-10 aspect-[4/5] overflow-hidden bg-transparent">
                   <img loading="lazy" 
                     src={coach.image} 
                     alt={coach.name} 
                     style={{ objectPosition: coach.imagePosition }}
-                    className="w-full h-full object-cover grayscale-[0.3] hover:grayscale-0 transition-all duration-700 hover:scale-105"
+                    className="w-full h-full object-cover"
                   />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-transparent via-[var(--bg-primary)]/75 to-[var(--bg-primary)]" />
                 </div>
 
                 {/* Vertical Text Ornament */}

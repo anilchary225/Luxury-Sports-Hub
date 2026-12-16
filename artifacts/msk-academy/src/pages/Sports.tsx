@@ -485,6 +485,20 @@ const SPORTS = [
   },
 ];
 
+const SPORT_CARD_OBJECTS: Record<string, string> = {
+  cricket: "/images/sport-hero-objects/cards/cricket-bat-card.webp",
+  pickleball: "/images/sport-hero-objects/cards/pickleball-paddle-card.webp",
+  volleyball: "/images/sport-hero-objects/cards/volleyball-card.webp",
+  chess: "/images/sport-hero-objects/cards/chess-king-card.webp",
+  zumba: "/images/sport-hero-objects/cards/zumba-sneaker-card.webp",
+  "table-tennis": "/images/sport-hero-objects/cards/table-tennis-paddle-card.webp",
+  foosball: "/images/sport-hero-objects/cards/foosball-rod-card.webp",
+  carrom: "/images/sport-hero-objects/cards/carrom-striker-card.webp",
+  "air-hockey": "/images/sport-hero-objects/cards/air-hockey-red-paddle-card.webp",
+  "vr-cricket": "/images/sport-hero-objects/cards/vr-headset-card.webp",
+  "badminton-outdoor": "/images/sport-hero-objects/cards/badminton-racket-card.webp",
+};
+
 /* =========================================================
    SPORTS PAGE
    ========================================================= */
@@ -579,18 +593,19 @@ export default function SportsPage() {
             PAGE HERO
             =================================================== */}
 
-        <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-12 overflow-hidden bg-grain">
+        <section className="relative flex min-h-screen min-h-[100svh] items-center justify-center overflow-hidden bg-grain pt-24 pb-12">
           <div className="absolute inset-0 z-0">
             <img
-              src="/images/about-hero.webp"
-              alt="Zenithh Sports Arena"
-              className="w-full h-full object-cover"
+              src="/images/sports-page-hero-bg.webp"
+              alt="Indoor multi-sport arena at Zenithh"
+              className="w-full h-full object-cover object-top"
               style={{
                 filter: "brightness(var(--hero-brightness))",
               }}
             />
 
-            <div className="absolute inset-0 bg-black/50" />
+            <div className="absolute inset-0 hero-contrast-scrim" />
+            <div className="absolute inset-0 hero-bottom-fade" />
           </div>
 
           <div className="container mx-auto px-6 relative z-10 text-center">
@@ -620,10 +635,10 @@ export default function SportsPage() {
               transition={{
                 delay: 0.1,
               }}
-              className="text-4xl md:text-5xl font-black uppercase text-white mb-8"
+              className="mb-8 text-4xl font-black uppercase leading-[1.15] text-white md:text-5xl"
             >
-              OUR{" "}
-              <span className="text-primary italic">
+              <span className="block sm:inline">OUR</span>
+              <span className="mt-2 block sm:mt-0 sm:ml-4 sm:inline text-primary italic">
                 DISCIPLINES
               </span>
             </motion.h1>
@@ -646,6 +661,10 @@ export default function SportsPage() {
               World-Class Infrastructure. Explore our
               high-performance training programs in Hyderabad.
             </motion.p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+              <Link to="/contact" className="btn-primary min-h-11 justify-center text-center">BOOK A TRIAL</Link>
+              <a href="#sports-overview" className="btn-secondary min-h-11 justify-center text-center">EXPLORE SPORTS</a>
+            </div>
           </div>
         </section>
 
@@ -653,7 +672,7 @@ export default function SportsPage() {
             SPORTS GRID OVERVIEW
             =================================================== */}
 
-        <section className="py-32 bg-[var(--bg-primary)] relative border-y border-[var(--border-light)]">
+        <section id="sports-overview" className="scroll-mt-24 py-32 bg-[var(--bg-primary)] relative border-y border-[var(--border-light)]">
           <div className="container mx-auto px-6">
 
             <motion.div
@@ -687,50 +706,63 @@ export default function SportsPage() {
               </motion.p>
             </motion.div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 max-w-[1400px] mx-auto">
+            <div className="sports-arena-grid grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-[1400px] mx-auto">
 
               {SPORTS.map((sport, i) => (
                 <motion.div
                   key={sport.id}
-                  initial={{
-                    opacity: 0,
-                    scale: 0.95,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    scale: 1,
-                  }}
+                  initial="hidden"
+                  whileInView="visible"
                   viewport={{
                     once: true,
+                    amount: 0.45,
                   }}
-                  transition={{
-                    delay: i * 0.05,
+                  variants={{
+                    hidden: { opacity: 0 },
+                    visible: {
+                      opacity: 1,
+                      transition: {
+                        duration: 0.15,
+                        delayChildren: 0.08,
+                        staggerChildren: 0.36,
+                      },
+                    },
                   }}
                 >
                   <Link
                     to={`/sports/${SPORT_SLUGS[sport.id]}`}
-                    className="premium-image-hover group relative aspect-square overflow-hidden cursor-pointer border border-[var(--border-light)] transition-all duration-500 block hover:border-primary/50"
+                    className={`sports-arena-card group relative flex w-full items-center justify-center ${i % 2 === 0 ? "sports-arena-card-tilt-left" : "sports-arena-card-tilt-right"}`}
                   >
-                    <img
-                      loading="lazy"
+                    <motion.img
+                      aria-hidden="true"
+                      loading={i < 4 ? "eager" : "lazy"}
+                      fetchPriority={i < 4 ? "high" : "auto"}
                       decoding="async"
-                      src={sport.img}
-                      alt={sport.title}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src =
-                          "/images/about-arena.webp";
+                      src={SPORT_CARD_OBJECTS[sport.id]}
+                      alt=""
+                      className="sports-arena-card-object"
+                      variants={{
+                        hidden: { scale: 0.72, rotate: -5 },
+                        visible: {
+                          scale: 1,
+                          rotate: 0,
+                          transition: { duration: 0.42, ease: "easeOut" },
+                        },
                       }}
                     />
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
-
-                    <div className="absolute inset-0 p-6 flex flex-col justify-end">
-                      <h3 className="text-[var(--text-primary)] font-black uppercase text-xs md:text-sm tracking-[0.2em] group-hover:text-primary transition-colors leading-tight">
-                        {sport.title}
-                      </h3>
-                    </div>
+                    <motion.div
+                      className="sports-arena-card-heading"
+                      variants={{
+                        hidden: { width: 0, opacity: 0 },
+                        visible: {
+                          width: "auto",
+                          opacity: 1,
+                          transition: { duration: 0.48, ease: "easeOut" },
+                        },
+                      }}
+                    >
+                      <h3 className="sports-arena-card-name">{sport.title}</h3>
+                    </motion.div>
                   </Link>
                 </motion.div>
               ))}

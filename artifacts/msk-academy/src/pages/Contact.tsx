@@ -107,16 +107,17 @@ export default function Contact() {
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] selection:bg-primary selection:text-[var(--text-inverse)]">
 
       {/* ═══ PAGE HERO ═══ */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-12 overflow-hidden bg-grain">
+      <section className="relative flex min-h-screen min-h-[100svh] items-center justify-center overflow-hidden bg-grain pt-24 pb-12">
         <div className="absolute inset-0 z-0">
           <img loading="lazy" 
-            src="/images/about-arena.webp" 
+            src="/images/contact-page-hero-bg.webp"
             alt="Contact Zenithh" 
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
             style={{ filter: 'brightness(var(--hero-brightness))' }}
             onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/about-arena.webp'; }}
           />
-          <div className="absolute inset-0 bg-black/50" />
+          <div className="absolute inset-0 hero-contrast-scrim" />
+          <div className="absolute inset-0 hero-bottom-fade" />
         </div>
         
         <div className="relative z-10 text-center px-6">
@@ -133,7 +134,7 @@ export default function Contact() {
             transition={{ delay: 0.1 }} 
             className="text-3xl md:text-5xl font-black uppercase text-white mb-8"
           >
-            REGISTER <span className="text-primary italic">NOW</span>
+            <span className="block sm:inline">REGISTER</span><span className="mt-2 block sm:mt-0 sm:ml-4 sm:inline text-primary italic">NOW</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, translateY: "20px" }} 
@@ -143,6 +144,10 @@ export default function Contact() {
           >
             Start Your High-Performance Journey Today. Professional Training Awaits.
           </motion.p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <a href="tel:+919281472882" className="btn-primary min-h-11 justify-center text-center">CALL THE ARENA</a>
+            <a href="#contact-form" className="btn-secondary min-h-11 justify-center text-center">SEND AN ENQUIRY</a>
+          </div>
         </div>
       </section>
 
@@ -245,7 +250,7 @@ export default function Contact() {
               <p className="text-muted text-sm mb-12 font-light">Fill in the form below and our sports specialists will get back to you shortly.</p>
 
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                <form id="contact-form" onSubmit={form.handleSubmit(onSubmit)} className="scroll-mt-24 space-y-8">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <FormField
                       control={form.control}

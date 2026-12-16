@@ -3,18 +3,20 @@ import { motion, Variants } from "framer-motion";
 import SEO from "../components/SEO";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight,
-  Trophy,
-  Target,
   Zap,
   Dumbbell,
   Award,
   BookOpen,
   Sparkles,
   Compass,
-  ChevronRight,
   ShieldCheck,
-  Star
+  Star,
+  Users,
+  BadgeCheck,
+  Crosshair,
+  CalendarClock,
+  Phone,
+  ChevronRight
 } from "lucide-react";
 
 /**
@@ -33,6 +35,13 @@ const seoKeywords =
   "MSK Prasad Cricket Academy, Ignite International Cricket Academy, cricket academy Miyapur, cricket coaching Miyapur, MSK Prasad cricket academy";
 
 useEffect(() => {
+  if (window.location.hash === "#training-programs") {
+    window.requestAnimationFrame(() => {
+      document.getElementById("training-programs")?.scrollIntoView({ behavior: "smooth" });
+    });
+    return;
+  }
+
   window.scrollTo(0, 0);
 }, []);
 
@@ -74,10 +83,10 @@ useEffect(() => {
         title={seoTitle}
         description={seoDescription}
         keywords={seoKeywords}
-        canonical="https://www.zenithh.com/msk-prasad-cricket-academy"
+        canonical="https://www.zenithh.com/msk-prasad-international-cricket-academy"
       />
 
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+      <section className="relative flex min-h-screen min-h-[100svh] items-center justify-center overflow-hidden">
         {/* Background with Overlay */}
         <div className="absolute inset-0 z-0">
           <motion.img
@@ -86,7 +95,7 @@ useEffect(() => {
             transition={{ duration: 1.5, ease: "easeOut" }}
             src="/images/msk_hero.webp"
             alt="Cricket Background"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
             style={{ filter: 'brightness(var(--hero-brightness))' }}
           />
           <div className="absolute inset-0 bg-black/50" />
@@ -94,10 +103,10 @@ useEffect(() => {
 
         <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-3xl  md:text-6xl font-black uppercase tracking-[0.04em] text-white drop-shadow-lg mb-6 leading-[1.3]"
+            initial={{ opacity: 0, translateY: "20px" }}
+            animate={{ opacity: 1, translateY: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-2xl md:text-4xl font-black uppercase tracking-[0.04em] text-white drop-shadow-lg mb-4 leading-[1.25]"
           >
             MSK PRASAD / <br className="hidden md:block" />
             <span className="text-[var(--color-gold-primary)] drop-shadow-md">IGNITE INTERNATIONAL</span> <br className="hidden md:block" />
@@ -105,38 +114,38 @@ useEffect(() => {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-[var(--color-gold-primary)] text-lg md:text-2xl font-bold uppercase tracking-[0.25em] mb-6 leading-[1.5] drop-shadow-md"
+            initial={{ opacity: 0, translateY: "20px" }}
+            animate={{ opacity: 1, translateY: 0 }}
+            transition={{ delay: 0.2 }}
+            className="text-sm md:text-lg text-[var(--color-gold-primary)] font-bold uppercase tracking-[0.2em] mb-4 leading-[1.5] drop-shadow-md"
           >
             Building Champions. Shaping Futures.
           </motion.p>
 
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-white/90 text-base md:text-lg max-w-2xl mx-auto mb-12 font-medium leading-[1.9] tracking-wide drop-shadow-md"
+            initial={{ opacity: 0, translateY: "20px" }}
+            animate={{ opacity: 1, translateY: 0 }}
+            transition={{ delay: 0.3 }}
+            className="text-sm md:text-base text-white/90 max-w-2xl mx-auto mb-8 font-medium leading-[1.7] tracking-wide drop-shadow-md"
           >
             Where sports and education come together to create future-ready athletes.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            initial={{ opacity: 0, translateY: "20px" }}
+            animate={{ opacity: 1, translateY: 0 }}
+            transition={{ delay: 0.4 }}
             className="flex flex-col sm:flex-row gap-5 justify-center"
           >
             <a
               href="https://docs.google.com/forms/d/e/1FAIpQLScxSW3CxICNVxvRtKCAJnJFk1FDjap4rkQ9vcBOS_fo0JJ9Gg/viewform?usp=header"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[var(--color-gold-primary)] text-black px-10 py-4 font-black uppercase tracking-widest hover:bg-white transition-all transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(212,175,55,0.4)]"
+              className="bg-[var(--color-gold-primary)] text-black text-xs md:text-sm px-8 py-3 font-black uppercase tracking-widest hover:bg-white transition-all transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(212,175,55,0.4)]"
             >
               Join Now
             </a>
-            <Link to="/contact" className="border-2 border-[var(--color-gold-primary)] text-[var(--color-gold-primary)] px-10 py-4 font-black uppercase tracking-widest hover:bg-[var(--color-gold-primary)] hover:text-black transition-all transform hover:scale-105 active:scale-95">
+            <Link to="/contact" className="border-2 border-[var(--color-gold-primary)] text-[var(--color-gold-primary)] text-xs md:text-sm px-8 py-3 font-black uppercase tracking-widest hover:bg-[var(--color-gold-primary)] hover:text-black transition-all transform hover:scale-105 active:scale-95">
               Enquire Today
             </Link>
           </motion.div>
@@ -169,7 +178,7 @@ useEffect(() => {
               <div className="w-20 h-1 bg-[var(--color-gold-primary)] mb-8" />
 
               <p>
-                MSK PRASAD & ZENITHH SPORTS ARENA  follows the vision of <span className="text-[var(--color-gold-primary)] font-bold uppercase tracking-wide">"Building Champions. Shaping Futures."</span> It is a place where sports and education come together to help students grow in both their careers and personal life.
+                MSK PRASAD & ZENITHH SPORTS ARENA follows the vision of <span className="text-[var(--color-gold-primary)] font-bold uppercase tracking-wide">"Building Champions. Shaping Futures."</span> It is a place where sports and education come together to help students grow in both their careers and personal life.
               </p>
               <p>
                 The athletics program is led by <span className="text-[var(--text-primary)] font-bold">Nagpuri Ramesh</span>, a Dronacharya Awardee and National Athletics Coach. He is a mentor and motivator who helps young athletes improve their skills and build confidence.
@@ -265,7 +274,6 @@ useEffect(() => {
               Our Vision
             </h2>
             <div className="w-24 h-[1px] bg-[var(--color-gold-primary)] mx-auto mb-10" />
-
             <p className="text-xl md:text-2xl text-[var(--text-primary)] opacity-90 font-light leading-[1.9] tracking-wide">
               The vision of the academy is to create a world-class environment that supports both sports excellence and strong academic learning. The goal is to build a bright future for every student.
             </p>
@@ -274,7 +282,7 @@ useEffect(() => {
       </section>
 
       {/* ═══ PART 6: WHAT WE OFFER ═══ */}
-      <section className="py-24 bg-[var(--bg-secondary)]">
+      <section id="training-programs" className="scroll-mt-24 py-24 bg-[var(--bg-secondary)]">
         <div className="container mx-auto px-6">
           <motion.div
             initial="hidden"
@@ -347,6 +355,148 @@ useEffect(() => {
               </motion.div>
             ))}
           </motion.div>
+
+          <div className="mt-24 border-t border-[var(--border-light)] pt-16">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeIn}
+              className="mx-auto mb-12 max-w-3xl text-center"
+            >
+              <p className="mb-4 text-[10px] font-black uppercase tracking-[0.4em] text-[var(--color-gold-primary)]">
+                MSK PRASAD INTERNATIONAL CRICKET ACADEMY
+              </p>
+              <h3 className="text-3xl font-black uppercase leading-tight text-[var(--text-primary)] sm:text-5xl">
+                CRICKET TRAINING <span className="text-[var(--color-gold-primary)] italic">PROGRAMS</span>
+              </h3>
+              <p className="mt-5 text-sm font-light leading-7 text-[var(--text-muted)] sm:text-base">
+                Choose from four annual training pathways, from regular group sessions to personalized and high-performance coaching.
+              </p>
+            </motion.div>
+
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                {
+                  number: "01",
+                  title: "Regular Program",
+                  description: "Daily cricket training sessions lasting 2.5–3 hours.",
+                  details: ["Skill development", "Fitness and fielding", "Game awareness"],
+                  icon: <Users className="h-6 w-6" />,
+                },
+                {
+                  number: "02",
+                  title: "Advanced Program",
+                  description: "Two training sessions per day, each lasting 2.5–3 hours.",
+                  details: ["Specialized skill work", "Strength and conditioning", "Match preparation"],
+                  icon: <BadgeCheck className="h-6 w-6" />,
+                },
+                {
+                  number: "03",
+                  title: "One-to-One Program",
+                  description: "Personalized coaching with 16 one-to-one sessions per month, alongside daily group training.",
+                  details: ["Technique and performance correction", "Game-specific improvement", "Daily group training included"],
+                  icon: <Crosshair className="h-6 w-6" />,
+                },
+                {
+                  number: "04",
+                  title: "Premium Program",
+                  description: "Daily group training plus four one-to-one sessions per week.",
+                  details: ["Advanced skill refinement", "High-performance fitness and mental conditioning", "Match exposure and performance tracking"],
+                  icon: <Star className="h-6 w-6" />,
+                },
+              ].map((program, index) => (
+                <motion.article
+                  key={program.number}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.5, delay: index * 0.07 }}
+                  className="group flex h-full flex-col border border-[var(--color-gold-primary)]/20 bg-[var(--bg-card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-gold-primary)]/60 hover:shadow-[0_12px_36px_rgba(212,175,55,0.08)]"
+                >
+                  <div className="mb-6 flex items-center justify-between">
+                    <span className="text-xs font-black tracking-[0.25em] text-[var(--color-gold-primary)]">{program.number}</span>
+                    <span className="text-[var(--color-gold-primary)]">{program.icon}</span>
+                  </div>
+                  <h4 className="mb-3 text-lg font-black uppercase leading-tight text-[var(--text-primary)]">{program.title}</h4>
+                  <p className="mb-5 text-sm font-light leading-6 text-[var(--text-muted)]">{program.description}</p>
+                  <ul className="mt-auto space-y-3 border-t border-[var(--border-light)] pt-5">
+                    {program.details.map((detail) => (
+                      <li key={detail} className="flex items-start gap-3 text-sm leading-6 text-[var(--text-primary)]/80">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold-primary)]" />
+                        {detail}
+                      </li>
+                    ))}
+                  </ul>
+                </motion.article>
+              ))}
+            </div>
+
+            <div className="mt-12 grid gap-5 lg:grid-cols-2">
+              <motion.article
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                className="border border-[var(--border-light)] bg-[var(--bg-primary)] p-6 sm:p-8"
+              >
+                <div className="mb-6 flex items-center gap-4">
+                  <CalendarClock className="h-6 w-6 text-[var(--color-gold-primary)]" />
+                  <h4 className="text-lg font-black uppercase tracking-wider text-[var(--text-primary)]">Group Session Timings</h4>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="border-l-2 border-[var(--color-gold-primary)]/60 pl-4">
+                    <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">Morning</p>
+                    <p className="font-semibold text-[var(--text-primary)]">5:45 AM – 8:30 AM</p>
+                  </div>
+                  <div className="border-l-2 border-[var(--color-gold-primary)]/60 pl-4">
+                    <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">Evening</p>
+                    <p className="font-semibold leading-7 text-[var(--text-primary)]">4:00 PM – 6:00 PM<br />6:00 PM – 8:00 PM</p>
+                  </div>
+                </div>
+              </motion.article>
+
+              <motion.article
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ delay: 0.1 }}
+                className="border border-[var(--border-light)] bg-[var(--bg-primary)] p-6 sm:p-8"
+              >
+                <div className="mb-6 flex items-center gap-4">
+                  <Crosshair className="h-6 w-6 text-[var(--color-gold-primary)]" />
+                  <h4 className="text-lg font-black uppercase tracking-wider text-[var(--text-primary)]">One-to-One Timings</h4>
+                </div>
+                <div className="space-y-4">
+                  <div className="border-l-2 border-[var(--color-gold-primary)]/60 pl-4">
+                    <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">Weekdays</p>
+                    <p className="text-sm leading-6 text-[var(--text-primary)]">Scheduled at a time convenient for the coach and player.</p>
+                  </div>
+                  <div className="border-l-2 border-[var(--color-gold-primary)]/60 pl-4">
+                    <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">Weekends</p>
+                    <p className="font-semibold leading-7 text-[var(--text-primary)]">7:00 AM – 11:00 AM<br />4:00 PM – 8:00 PM</p>
+                    <p className="mt-1 text-xs leading-5 text-[var(--text-muted)]">Each session lasts 1.5 hours, depending on coach and player availability.</p>
+                  </div>
+                </div>
+              </motion.article>
+            </div>
+
+            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLScxSW3CxICNVxvRtKCAJnJFk1FDjap4rkQ9vcBOS_fo0JJ9Gg/viewform?usp=header"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary flex min-w-[220px] items-center justify-center"
+              >
+                ENQUIRE / REGISTER NOW
+              </a>
+              <a
+                href="tel:+919281472883"
+                className="inline-flex min-w-[220px] items-center justify-center gap-3 border border-[var(--color-gold-primary)] px-8 py-4 font-black uppercase tracking-widest text-[var(--color-gold-primary)] transition-colors hover:bg-[var(--color-gold-primary)] hover:text-black"
+              >
+                <Phone aria-hidden="true" className="h-4 w-4" /> CALL 92814 72883
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -365,11 +515,9 @@ useEffect(() => {
                 Why Choose <span className="text-[var(--color-gold-primary)]">Us</span>
               </h2>
               <div className="w-20 h-1 bg-[var(--color-gold-primary)] mb-8" />
-
               <p className="text-[var(--text-muted)] text-lg leading-[1.9] tracking-wide mb-10">
                 The academy provides world-class infrastructure, experienced coaches, and a safe and supportive environment. It follows a holistic approach to develop both skills and character.
               </p>
-
               <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
                 {[
                   "Elite Sporting Infrastructure",
@@ -392,7 +540,6 @@ useEffect(() => {
                 ))}
               </div>
             </motion.div>
-
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -401,11 +548,7 @@ useEffect(() => {
               className="w-full md:w-1/2"
             >
               <div className="relative rounded-none overflow-hidden aspect-video border border-[var(--color-gold-primary)]/20 shadow-2xl">
-                <img
-                  src="/images/msk_facility.webp"
-                  alt="Academy Infrastructure"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/images/msk_facility.webp" alt="Academy Infrastructure" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex items-end p-8">
                   <div className="mt-auto">
                     <p className="text-[var(--color-gold-primary)] font-black uppercase tracking-[0.4em] text-xs mb-2">Infrastructure</p>

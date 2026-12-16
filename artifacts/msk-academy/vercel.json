@@ -60,7 +60,17 @@
     },
     {
       "source": "/msk-academy",
-      "destination": "/msk-prasad-cricket-academy",
+      "destination": "/msk-prasad-international-cricket-academy",
+      "permanent": true
+    },
+    {
+      "source": "/msk-prasad-cricket-academy",
+      "destination": "/msk-prasad-international-cricket-academy",
+      "permanent": true
+    },
+    {
+      "source": "/programs",
+      "destination": "/msk-prasad-international-cricket-academy#training-programs",
       "permanent": true
     }
   ],

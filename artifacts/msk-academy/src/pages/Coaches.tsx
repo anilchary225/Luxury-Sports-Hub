@@ -30,39 +30,56 @@ export default function Coaches() {
   }, []);
 
   return (
-    <div className="pt-16 min-h-screen bg-[var(--bg-primary)]">
+    <div className="min-h-screen bg-[var(--bg-primary)]">
       {/* PAGE HERO */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-12 overflow-hidden bg-grain">
+      <section className="relative flex min-h-screen min-h-[100svh] items-center justify-center overflow-hidden bg-grain pt-24 pb-12">
         <div className="absolute inset-0 z-0">
           <img 
-            src="/images/about-arena.webp" 
+            src="/images/coaches-page-hero-bg.webp"
             alt="Zenithh Coaching Team" 
-            className="w-full h-full object-cover object-center"
-            style={{ filter: 'brightness(0.3)' }}
+            className="w-full h-full object-cover object-top"
+            style={{ filter: 'brightness(var(--hero-brightness))' }}
           />
-          <div className="absolute inset-0 bg-black/50" />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[var(--bg-primary)]" />
+          <div className="absolute inset-0 hero-contrast-scrim" />
+          <div className="absolute inset-0 hero-bottom-fade" />
         </div>
         
         <div className="relative z-10 text-center px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="text-[var(--color-gold-primary)] font-bold tracking-[0.5em] uppercase text-[10px] block mb-6">ELITE MENTORSHIP</span>
-            <h1 className="text-4xl md:text-7xl font-black uppercase text-white mb-6 tracking-widest">
-              BEYOND <span className="text-[var(--color-gold-primary)] italic">COACHING</span>
-            </h1>
-            <p className="text-white/80 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed">
+          <div>
+            <motion.span
+              initial={{ opacity: 0, translateY: "10px" }}
+              animate={{ opacity: 1, translateY: 0 }}
+              className="text-[var(--color-gold-primary)] font-bold tracking-[0.5em] uppercase text-[10px] block mb-6"
+            >
+              ELITE MENTORSHIP
+            </motion.span>
+            <motion.h1
+              initial={{ opacity: 0, translateY: "20px" }}
+              animate={{ opacity: 1, translateY: 0 }}
+              transition={{ delay: 0.1 }}
+              className="mb-6 text-4xl font-black uppercase leading-[1.15] tracking-widest text-white md:text-5xl"
+            >
+              <span className="block sm:inline">BEYOND</span>
+              <span className="mt-2 block sm:mt-0 sm:ml-4 sm:inline text-[var(--color-gold-primary)] italic">COACHING</span>
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, translateY: "20px" }}
+              animate={{ opacity: 1, translateY: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-white/80 text-lg max-w-2xl mx-auto font-light leading-relaxed"
+            >
               Hyderabad's most decorated athletic veterans teaching the next generation of championship talent.
-            </p>
-          </motion.div>
+            </motion.p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+              <Link to="/contact" className="btn-primary min-h-11 justify-center text-center">BOOK A TRIAL</Link>
+              <a href="#coaches-grid" className="btn-secondary min-h-11 justify-center text-center">MEET THE COACHES</a>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* COACHES GRID */}
-      <section className="py-32 bg-[var(--bg-primary)] relative">
+      <section id="coaches-grid" className="scroll-mt-24 py-32 bg-[var(--bg-primary)] relative">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-24 bg-gradient-to-b from-[var(--color-gold-primary)] to-transparent" />
         
         <div className="container mx-auto px-6">
@@ -73,9 +90,9 @@ export default function Coaches() {
             <p className="text-[var(--text-muted)] text-sm font-bold uppercase tracking-[0.3em] opacity-40">Professional Academy Roster</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-            {COACHES_DATA.map((coach) => (
-              <CoachCard key={coach.id} coach={coach} />
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10">
+            {COACHES_DATA.map((coach, index) => (
+              <CoachCard key={coach.id} coach={coach} reverse={index % 2 === 1} />
             ))}
           </div>
         </div>

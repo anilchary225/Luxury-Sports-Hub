@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 
 const NAV_LINKS = [
   { label: "Home", path: "/" },
-  { label: "MSK Academy", path: "/msk-prasad-cricket-academy" },
+  { label: "MSK Academy", path: "/msk-prasad-international-cricket-academy" },
   { label: "About", path: "/about" },
   { label: "Sports", path: "/sports" },
   { label: "Coaches", path: "/coaches" },
@@ -40,7 +40,7 @@ export default function Navbar() {
       id="main-navbar"
       className={`${isScrolled ? "scrolled" : ""} ${
         isMobileMenuOpen ? "mobile-menu-active" : ""
-      }`}
+      } ${location.pathname.startsWith("/blogs/") ? "blog-reader-active" : ""}`}
     >
       {/* LEFT: Logo */}
       <Link to="/" className="navbar-logo-link">
@@ -73,7 +73,7 @@ export default function Navbar() {
       >
         {NAV_LINKS.map((link) => (
           <li key={link.label}>
-            {link.path === "/msk-prasad-cricket-academy" ? (
+            {link.path === "/msk-prasad-international-cricket-academy" ? (
               <Link
                 to={link.path}
                 className={`nav-item nav-msk-unique ${
@@ -86,7 +86,7 @@ export default function Navbar() {
               <Link
                 to={link.path}
                 className={`nav-item ${
-                  location.pathname === link.path ? "active" : ""
+                  (location.pathname === link.path || (link.path === "/blogs" && location.pathname.startsWith("/blogs/"))) ? "active" : ""
                 }`}
               >
                 {link.label}

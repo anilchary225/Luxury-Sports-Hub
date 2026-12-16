@@ -232,7 +232,7 @@ export default function EventInvitationPopup() {
     }, 180);
   };
 
-  const flyerImageSrc = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/popups/popup-msk.jpeg`;
+  const flyerImageSrc = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/popups/popup-msk.webp`;
 
   return (
     <AnimatePresence>

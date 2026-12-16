@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 
 import { Toaster } from "@/components/ui/toaster";
 
@@ -24,6 +24,7 @@ const About = lazy(() => import("@/pages/About"));
 const Sports = lazy(() => import("@/pages/Sports"));
 const Facilities = lazy(() => import("@/pages/Facilities"));
 const Events = lazy(() => import("@/pages/Events"));
+const Blogs = lazy(() => import("@/pages/Blogs"));
 const Gallery = lazy(() => import("@/pages/Gallery"));
 const MSKAcademy = lazy(() => import("@/pages/MSKAcademy"));
 const Contact = lazy(() => import("@/pages/Contact"));
@@ -67,13 +68,23 @@ function AppRouter() {
 
             <Route path="/facilities" element={<Facilities />} />
 
-            {/* SEO-friendly MSK Prasad Cricket Academy URL */}
+            {/* Canonical MSK Prasad International Cricket Academy URL */}
+            <Route
+              path="/msk-prasad-international-cricket-academy"
+              element={<MSKAcademy />}
+            />
             <Route
               path="/msk-prasad-cricket-academy"
-              element={<MSKAcademy />}
+              element={<Navigate to="/msk-prasad-international-cricket-academy" replace />}
+            />
+            <Route
+              path="/programs"
+              element={<Navigate to="/msk-prasad-international-cricket-academy#training-programs" replace />}
             />
 
             <Route path="/events" element={<Events />} />
+
+            <Route path="/blogs/:slug?" element={<Blogs />} />
 
             <Route path="/gallery" element={<Gallery />} />
 

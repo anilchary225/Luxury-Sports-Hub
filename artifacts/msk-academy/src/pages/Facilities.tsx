@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle } from "lucide-react";
+import { motion } from "framer-motion";
 
 const FACILITIES = [
   {
@@ -43,33 +44,38 @@ const FACILITIES = [
 
 export default function Facilities() {
   return (
-    <div className="pt-20 min-h-screen bg-[var(--bg-primary)]">
+    <div className="min-h-screen bg-[var(--bg-primary)]">
       {/* PAGE HERO */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-12 overflow-hidden bg-grain">
+      <section className="relative flex min-h-screen min-h-[100svh] items-center justify-center overflow-hidden bg-grain pt-24 pb-12">
         <div className="absolute inset-0 z-0">
           <img loading="lazy" 
-            src="/images/about-arena.webp" 
+            src="/images/facilities-page-hero-bg.webp"
             alt="Zenithh Facilities" 
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
             style={{ filter: 'brightness(var(--hero-brightness))' }}
             onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/about-arena.webp'; }}
           />
-          <div className="absolute inset-0 bg-black/50" />
+          <div className="absolute inset-0 hero-contrast-scrim" />
+          <div className="absolute inset-0 hero-bottom-fade" />
         </div>
         
         <div className="relative z-10 text-center px-6">
-          <span className="text-[var(--color-gold-primary)] font-bold tracking-[0.5em] uppercase text-[10px] block mb-6">ELITE INFRASTRUCTURE</span>
-          <h1 className="text-3xl md:text-5xl font-black uppercase text-white mb-6">
-            THE <span className="text-[var(--color-gold-primary)] italic">ARENA</span>
-          </h1>
-          <p className="text-white/80 text-lg max-w-2xl mx-auto font-light leading-relaxed">
+          <motion.span initial={{ opacity: 0, translateY: "10px" }} animate={{ opacity: 1, translateY: 0 }} className="text-[var(--color-gold-primary)] font-bold tracking-[0.5em] uppercase text-[10px] block mb-6">ELITE INFRASTRUCTURE</motion.span>
+          <motion.h1 initial={{ opacity: 0, translateY: "20px" }} animate={{ opacity: 1, translateY: 0 }} transition={{ delay: 0.1 }} className="text-3xl md:text-5xl font-black uppercase text-white mb-6">
+            <span className="block sm:inline">THE</span><span className="mt-2 block sm:mt-0 sm:ml-4 sm:inline text-[var(--color-gold-primary)] italic">ARENA</span>
+          </motion.h1>
+          <motion.p initial={{ opacity: 0, translateY: "20px" }} animate={{ opacity: 1, translateY: 0 }} transition={{ delay: 0.2 }} className="text-white/80 text-lg max-w-2xl mx-auto font-light leading-relaxed">
             Every square inch designed for peak athletic performance. Built for champions.
-          </p>
+          </motion.p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <Link to="/contact" className="btn-primary min-h-11 justify-center text-center">PLAN A VISIT</Link>
+            <a href="#facilities-grid" className="btn-secondary min-h-11 justify-center text-center">EXPLORE FACILITIES</a>
+          </div>
         </div>
       </section>
 
       {/* FACILITIES GRID */}
-      <section className="py-24 bg-[var(--bg-primary)]">
+      <section id="facilities-grid" className="scroll-mt-24 py-24 bg-[var(--bg-primary)]">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-7xl mx-auto">
             {FACILITIES.map((facility, i) => (

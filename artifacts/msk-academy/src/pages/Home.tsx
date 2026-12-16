@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
@@ -9,88 +9,6 @@ import {
 } from "lucide-react";
 import SEO from "@/components/SEO";
 import FAQSection, { FAQItem } from "@/components/FAQSection";
-
-// Particle Component
-const ParticleBackground = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let particles: {
-      x: number;
-      y: number;
-      size: number;
-      speed: number;
-      opacity: number;
-    }[] = [];
-
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const particleCount = window.innerWidth < 768 ? 18 : 36;
-    let animationFrameId: number;
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-
-    const createParticles = () => {
-      particles = [];
-
-      for (let i = 0; i < particleCount; i++) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          size: Math.random() * 2 + 0.5,
-          speed: Math.random() * 0.5 + 0.2,
-          opacity: Math.random() * 0.5 + 0.2,
-        });
-      }
-    };
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      particles.forEach((p) => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(212, 160, 23, ${p.opacity})`;
-        ctx.fill();
-
-        p.y -= p.speed;
-
-        if (p.y < -10) {
-          p.y = canvas.height + 10;
-          p.x = Math.random() * canvas.width;
-        }
-      });
-
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    window.addEventListener("resize", resize);
-
-    resize();
-    createParticles();
-    if (!prefersReducedMotion) animate();
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 z-[1] pointer-events-none opacity-40"
-    />
-  );
-};
 
 /**
  * Lightweight animated number counter.
@@ -186,56 +104,78 @@ const SPORTS_OVERVIEW = [
     id: "cricket",
     title: "Cricket",
     img: "/images/cricket-card.webp",
+    heroImage: "/images/home-sport-cricket-gold.webp",
+    heroAlt: "Cricket batter in a gold-lit action pose",
   },
   {
     id: "pickleball",
     title: "Pickleball",
     img: "/images/pickleball.webp",
+    heroImage: "/images/home-sport-pickleball-gold.webp",
+    heroAlt: "Pickleball player reaching for the ball",
   },
   {
     id: "volleyball",
     title: "Volleyball",
     img: "/images/volleyball.webp",
+    heroImage: "/images/home-sport-volleyball-gold.webp",
+    heroAlt: "Volleyball player jumping for a spike",
   },
   {
     id: "chess",
     title: "Chess",
     img: "/images/chess.webp",
+    heroImage: "/images/home-sport-chess-gold.webp",
+    heroAlt: "Chess player studying the board",
   },
   {
     id: "zumba",
     title: "Zumba",
     img: "/images/zumba-card.webp",
+    heroImage: "/images/home-sport-zumba-gold.webp",
+    heroAlt: "Dancer moving in a Zumba pose",
   },
   {
     id: "table-tennis",
     title: "Table Tennis",
     img: "/images/table-tennis.webp",
+    heroImage: "/images/home-sport-table-tennis-gold.webp",
+    heroAlt: "Table tennis player returning a shot",
   },
   {
     id: "foosball",
     title: "Foosball",
     img: "/images/foosball.webp",
+    heroImage: "/images/home-sport-foosball-gold.webp",
+    heroAlt: "Player controlling a foosball table",
   },
   {
     id: "carrom",
     title: "Carrom",
     img: "/images/carroms.webp",
+    heroImage: "/images/home-sport-carrom-gold.webp",
+    heroAlt: "Carrom player lining up a shot",
   },
   {
     id: "air-hockey",
     title: "Air Hockey",
     img: "/images/air-hockey.webp",
+    heroImage: "/images/home-sport-air-hockey-portrait.webp",
+    heroAlt: "Air hockey table in the arcade",
   },
   {
     id: "vr-cricket",
     title: "VR Cricket",
     img: "/images/vr-cricket-card.webp",
+    heroImage: "/images/home-sport-vr-cricket-gold.webp",
+    heroAlt: "VR cricket player swinging a bat",
   },
   {
     id: "badminton-outdoor",
     title: "Badminton",
     img: "/images/badminton-card.webp",
+    heroImage: "/images/home-sport-badminton-gold.webp",
+    heroAlt: "Badminton player jumping to hit the shuttlecock",
   },
 ];
 
@@ -303,6 +243,7 @@ const HOME_FAQS: FAQItem[] = [
 export default function Home() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [isLoading, setIsLoading] = useState(() => !sessionStorage.getItem("zenithh-intro-seen"));
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -364,86 +305,55 @@ export default function Home() {
 
         <section
           id="home"
-          className="hero-section relative min-h-[100vh] w-full flex items-center pt-[80px] pb-[40px] px-6 md:px-[80px] overflow-hidden"
+          className="hero-section relative w-full overflow-hidden bg-[var(--bg-primary)]"
         >
-          {/* Video Background */}
+          <div aria-hidden="true" className="sports-marquee-viewport w-full overflow-hidden">
+            <div className="sports-marquee-track flex w-max">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="sports-marquee-group flex shrink-0">
+                  {SPORTS_OVERVIEW.filter((sport) => sport.id !== "air-hockey").map((sport, i) => (
+                    <div key={`${copy}-${sport.id}`} className="sports-marquee-panel relative h-[30svh] min-h-0 w-auto aspect-[9/16] shrink-0 overflow-hidden md:h-[34svh] md:min-h-[220px] md:max-h-[420px]">
+                      <img
+                        src={sport.heroImage}
+                        alt=""
+                        loading={copy === 0 && i < 4 ? "eager" : "lazy"}
+                        decoding="async"
+                        className="sports-athlete-image absolute left-1/2 top-1/2 z-[1] h-[80%] w-[80%] -translate-x-1/2 -translate-y-1/2 object-contain"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
 
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="none"
-            poster="/images/gallery-hero.webp"
-            className="absolute inset-0 z-0 h-full w-full object-cover"
-          >
-            <source
-              src="/videos/hero-background.webm"
-              type="video/webm"
-            />
-          </video>
-
-          {/* Stronger left-side shade to elevate text across the video */}
-
-          <div className="absolute inset-0 z-0 bg-linear-to-r from-black/80 via-black/40 to-transparent" />
-
-          {/* Optional particle background */}
-
-          <ParticleBackground />
-
-          <div className="container mx-auto relative z-10 flex flex-col items-start text-left">
-            <div className="hero-content max-w-[800px]">
-
-              {/* Subtitle */}
-
-              <span
-                className="hero-eyebrow hero-animate-in text-[#D4A017] font-bold tracking-[0.15em] sm:tracking-[0.3em] uppercase mb-4 block text-[9px] sm:text-[11px]"
-              >
-                ZENITHH SPORTS ARENA - WHERE LIMITS END, CHAMPIONS BEGIN
+          <div className="container mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center px-5 py-3 text-center sm:py-4 md:px-10 md:py-5 lg:px-16">
+              <span className="hero-eyebrow hero-animate-in mb-3 inline-flex rounded-full bg-[var(--bg-secondary)] px-5 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--text-primary)] sm:mb-4 sm:text-xs sm:tracking-[0.28em]">
+                ZENITHH SPORTS ARENA · MIYAPUR, HYDERABAD
               </span>
 
-              {/* Main Title Heading */}
-
-              <div className="mb-4 hero-heading-animate">
-                <h1 className="hero-heading text-[clamp(1.6rem,5vw,3.2rem)] font-black uppercase tracking-[0.05em] sm:tracking-[0.15em] leading-[1.3] text-white">
-                  ELITE{" "}
-                  <span className="text-[#D4A017] italic">
-                    SPORTS
-                  </span>{" "}
-                  ACADEMY HYDERABAD
+              <div className="hero-heading-animate mb-3 w-full sm:mb-4">
+                <h1 className="hero-heading text-[clamp(1.125rem,4.8vw,3.75rem)] font-black uppercase leading-[1.22] tracking-[0.01em] text-[var(--text-primary)] sm:leading-[1.06]">
+                  <span className="block sm:inline">Play more.</span>{" "}<span className="block sm:inline italic text-[var(--color-gold-primary)]">Play better.</span>
                 </h1>
               </div>
 
-              {/* Description */}
-
-              <p className="hero-desc hero-subtitle hero-description-animate text-sm sm:text-base md:text-[18px] text-white/80 mb-4 max-w-[560px] font-light leading-[1.6] sm:leading-[1.7]">
-                Hyderabad's premier multi-sport training facility -
-                combining world-class coaching, professional
-                infrastructure, and 11 sports disciplines under one roof.
+              <p className="hero-desc hero-subtitle hero-description-animate mb-4 max-w-[720px] text-sm font-light leading-relaxed text-[var(--text-muted)] sm:mb-5 md:mb-6 sm:text-base md:text-lg">
+                Your place for great games, expert coaching, and time well spent. Explore 11 sports and activities at one welcoming arena.
               </p>
 
-              {/* Sport Tags */}
-
-              
-
-              {/* Hero Buttons */}
-
-              <div className="hero-buttons hero-buttons-animate flex flex-col sm:flex-row items-stretch sm:items-center gap-[20px]">
-                <Link
-                  to="/contact"
-                  className="btn-primary text-center justify-center"
-                >
+              <div className="hero-buttons hero-buttons-animate mb-4 flex flex-col items-stretch justify-center gap-3 sm:mb-5 sm:flex-row sm:items-center sm:gap-4">
+                <Link to="/contact" className="btn-primary justify-center text-center">
                   BOOK A TRIAL SESSION
                 </Link>
-
-                <Link
-                  to="/sports"
-                  className="btn-secondary text-center justify-center"
-                >
+                <Link to="/sports" className="btn-secondary justify-center text-center">
                   EXPLORE SPORTS
                 </Link>
               </div>
-            </div>
+
+              <p className="text-xs font-medium tracking-wide text-[var(--text-muted)] sm:text-sm">
+                11 SPORTS <span className="mx-2 text-[var(--color-gold-primary)]">·</span> 15 EXPERT COACHES <span className="mx-2 text-[var(--color-gold-primary)]">·</span> 500+ ATHLETES
+              </p>
           </div>
         </section>
 
@@ -488,7 +398,7 @@ export default function Home() {
                 </p>
 
                 <Link
-                  to="/msk-prasad-cricket-academy"
+                  to="/msk-prasad-international-cricket-academy"
                   className="group inline-flex items-center gap-4 text-[var(--color-gold-primary)] font-black uppercase tracking-widest text-sm py-4 px-8 border border-[var(--color-gold-primary)] hover:bg-[var(--color-gold-primary)] hover:text-black transition-all"
                 >
                   Explore MSK Academy
@@ -522,50 +432,54 @@ export default function Home() {
           <div className="container mx-auto px-6 relative z-10">
             <div className="text-center mb-24">
               <h2 className="text-3xl md:text-5xl font-black uppercase text-[var(--text-primary)] mb-4">
-                EXPLORE{" "}
+                SELECT{" "}
                 <span className="text-[var(--color-gold-primary)] italic">
-                  THE ARENA
+                  YOUR ARENA
                 </span>
               </h2>
 
               <div className="section-title-line h-[1px] bg-linear-to-r from-transparent via-[var(--color-gold-primary)] to-transparent w-48 mx-auto mb-8" />
 
               <p className="text-[var(--text-muted)] max-w-2xl mx-auto text-lg font-light leading-relaxed">
-                From championship-grade cricket nets to professional
-                indoor arcades - Zenithh Sports Arena provides the
-                ultimate environment for athletic growth.
+                Choose a game and explore the courts, coaching, and activities available at Zenithh.
               </p>
             </div>
 
             <div className="sports-grid-wrapper">
               {SPORTS_OVERVIEW.map((sport, i) => (
-                <Link
-                  to={`/sports/${SPORT_SLUGS[sport.id]}`}
-                  key={i}
-                  className="sport-card premium-image-hover group"
+                <motion.div
+                  key={sport.id}
+                  initial={reduceMotion ? false : { opacity: 0, x: i % 2 === 0 ? -42 : 42 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 1.25,
+                    delay: reduceMotion ? 0 : i * 0.28,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                 >
-                  <img
-                    src={sport.img}
-                    alt={`${sport.title} at Zenithh Sports Arena`}
-                    loading="lazy"
-                    decoding="async"
-                    width="640"
-                    height="480"
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src =
-                        "/images/gallery-hero.webp";
-                    }}
-                  />
-
-                  <div className="sport-card-overlay">
-                    <span className="sport-card-name">
-                      {sport.title}
-                    </span>
-
-                    <span className="sport-card-line" />
-                  </div>
-                </Link>
+                  <Link
+                    to={`/sports/${SPORT_SLUGS[sport.id]}`}
+                    className={`sport-card group ${i % 2 === 1 ? "sport-card-reverse" : ""}`}
+                  >
+                    <div className="sport-card-heading">
+                      <span className="sport-card-name">{sport.title}</span>
+                    </div>
+                    <div className="sport-card-image">
+                      <img
+                        src={sport.img}
+                        alt={sport.title + " at Zenithh Sports Arena"}
+                        loading="lazy"
+                        decoding="async"
+                        width="640"
+                        height="480"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/images/gallery-hero.webp";
+                        }}
+                      />
+                    </div>
+                  </Link>
+                </motion.div>
               ))}
             </div>
 

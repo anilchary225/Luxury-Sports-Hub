@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { motion, Variants } from "framer-motion";
+import { motion, useReducedMotion, Variants } from "framer-motion";
 import {
   ArrowLeft,
   CheckCircle,
@@ -516,6 +516,7 @@ const SPORT_DETAILS: Record<string, any> = {
     coaches: "FIDE Rated Masters",
     gallery: [
       "/images/gallery-chess-1.webp",
+      "/images/chess-academy-board.webp",
     ],
   },
 
@@ -592,7 +593,7 @@ const SPORT_DETAILS: Record<string, any> = {
     schedule: "Morning: 7 AM – 10 AM, Evening: 5 PM – 8 PM",
     coaches: "Certified Zumba Instructors",
     gallery: [
-      
+      "/images/zumba-studio.webp",
     ],
   },
 
@@ -985,7 +986,7 @@ const SPORT_DETAILS: Record<string, any> = {
     schedule: "Morning: 7 AM – 10 AM, Evening: 5 PM – 8 PM",
     coaches: "VR Training Specialists",
     gallery: [
-      
+      "/images/vr-cricket-station.webp",
     ],
   },
 
@@ -1103,6 +1104,90 @@ const staggerContainer: Variants = {
   },
 };
 
+const sportObjectImages: Record<string, string[]> = {
+  cricket: ["/images/sport-hero-objects/cricket-bat.webp", "/images/sport-hero-objects/cricket-ball.webp"],
+  pickleball: ["/images/sport-hero-objects/pickleball-paddle.webp", "/images/sport-hero-objects/pickleball-ball.webp"],
+  volleyball: ["/images/sport-hero-objects/volleyball.webp"],
+  chess: ["/images/sport-hero-objects/chess-king.webp", "/images/sport-hero-objects/chess-queen.webp"],
+  zumba: ["/images/sport-hero-objects/zumba-sneaker.webp", "/images/sport-hero-objects/zumba-dumbbell.webp"],
+  "table-tennis": ["/images/sport-hero-objects/table-tennis-paddle.webp", "/images/sport-hero-objects/table-tennis-ball.webp"],
+  foosball: ["/images/sport-hero-objects/foosball-rod.webp", "/images/sport-hero-objects/foosball-ball.webp"],
+  carrom: ["/images/sport-hero-objects/carrom-striker.webp", "/images/sport-hero-objects/carrom-coin.webp"],
+  "air-hockey": ["/images/sport-hero-objects/air-hockey-red-paddle.webp", "/images/sport-hero-objects/air-hockey-blue-paddle.webp", "/images/sport-hero-objects/air-hockey-puck.webp"],
+  "vr-cricket": ["/images/sport-hero-objects/vr-headset.webp"],
+  "badminton-outdoor": ["/images/sport-hero-objects/badminton-racket.webp", "/images/sport-hero-objects/badminton-shuttlecock.webp"],
+};
+
+const sportHeroBackgroundImages: Record<string, string> = {
+  cricket: "/images/sport-hero-backgrounds-webp/cricket.webp",
+  pickleball: "/images/sport-hero-backgrounds-webp/pickleball-portrait.webp",
+  volleyball: "/images/sport-hero-backgrounds-webp/volleyball.webp",
+  chess: "/images/sport-hero-backgrounds-webp/chess.webp",
+  zumba: "/images/sport-hero-backgrounds-webp/zumba.webp",
+  "table-tennis": "/images/sport-hero-backgrounds-webp/table-tennis.webp",
+  foosball: "/images/sport-hero-backgrounds-webp/foosball.webp",
+  carrom: "/images/sport-hero-backgrounds-webp/carrom.webp",
+  "air-hockey": "/images/sport-hero-backgrounds-webp/air-hockey.webp",
+  "vr-cricket": "/images/sport-hero-backgrounds-webp/vr-cricket.webp",
+  "badminton-outdoor": "/images/sport-hero-backgrounds-webp/badminton.webp",
+};
+
+function SportHeroObjects({ sources }: { sources: string[] }) {
+  const prefersReducedMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches,
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  const desktopPositions = sources.length === 1
+    ? [{ left: "50%", top: "37%" }]
+    : sources.length === 2
+      ? [{ left: "21.3%", top: "56.2%" }, { left: "79.2%", top: "58.3%" }]
+      : [{ left: "21.3%", top: "56.2%" }, { left: "79.2%", top: "58.3%" }, { left: "50%", top: "69%" }];
+  const mobileOffsets = sources.length === 1
+    ? [0]
+    : sources.length === 2
+      ? [-58, 58]
+      : [-70, 70, 0];
+  const mobileRise = sources.length > 2 ? [-38, -38, -10] : sources.map(() => -42);
+
+  return (
+    <div className="pointer-events-none absolute inset-0 z-[5]">
+      <span aria-hidden="true" className="absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--color-gold-primary)]/15 blur-3xl sm:h-64 sm:w-64" />
+      {sources.map((src, index) => {
+        const finalLeft = isMobile ? "50%" : desktopPositions[index].left;
+        const finalTop = isMobile ? "42%" : desktopPositions[index].top;
+        return (
+          <motion.img
+            key={src}
+            src={src}
+            alt=""
+            initial={prefersReducedMotion ? false : { opacity: 0, left: "50%", top: isMobile ? "42%" : desktopPositions[index].top, x: 0, y: 0, scale: 0.9 }}
+            animate={{ opacity: 1, left: finalLeft, top: finalTop, x: isMobile ? mobileOffsets[index] : 0, y: isMobile ? mobileRise[index] : 0, scale: 1 }}
+            transition={prefersReducedMotion ? { duration: 0 } : {
+              opacity: { duration: 0.4, delay: index * 0.06 },
+              left: { type: "spring", stiffness: 58, damping: 18, delay: 0.62 + index * 0.06 },
+              x: { type: "spring", stiffness: 58, damping: 18, delay: 0.62 + index * 0.06 },
+              y: { type: "spring", stiffness: 58, damping: 18, delay: 0.62 + index * 0.06 },
+              scale: { type: "spring", stiffness: 58, damping: 18, delay: 0.62 + index * 0.06 },
+            }}
+            className={`absolute h-[clamp(10rem,34vh,23rem)] w-[clamp(8rem,25vw,20rem)] -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_24px_28px_rgba(0,0,0,0.65)] ${sources.length > 2 ? "h-[clamp(8rem,26vh,17rem)] w-[clamp(6rem,19vw,15rem)]" : ""} max-md:h-[clamp(9rem,27vh,15rem)] max-md:w-[clamp(6rem,34vw,10rem)]`}
+            loading="eager"
+            aria-hidden="true"
+          />
+        );
+      })}
+    </div>
+  );
+}
+
 /* =========================================================
    KEYWORD HIGHLIGHT
    ========================================================= */
@@ -1136,6 +1221,7 @@ const renderKeyword = (text: string, keyword: string) => {
    ========================================================= */
 
 export default function SportDetail() {
+  const prefersReducedMotion = useReducedMotion();
   /*
    * The route parameter is called sportSlug.
    *
@@ -1223,6 +1309,7 @@ export default function SportDetail() {
      ======================================================= */
 
   const sport = SPORT_DETAILS[resolvedSportId];
+  const heroObjectSources = sportObjectImages[resolvedSportId] ?? ["/images/sport-hero-objects/zenithh-cricket.webp"];
 
   const pauseOtherVideos = (event: React.SyntheticEvent<HTMLVideoElement>) => {
     document
@@ -1257,234 +1344,135 @@ export default function SportDetail() {
             HERO
             ================================================= */}
 
-        <section className="relative h-[60vh] md:h-[70vh] flex items-end pb-16 overflow-hidden pt-20">
+        <section className="relative flex min-h-screen min-h-[100svh] items-center justify-center overflow-hidden pb-10 pt-24">
 
-          <div className="premium-image-hover absolute inset-0 z-0">
-            {sport.heroVideo ? (
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster={sport.heroImage}
-                data-sport-video
-                onPlay={pauseOtherVideos}
-                className="w-full h-full object-cover object-center"
-              >
-                <source src={sport.heroVideo} type="video/mp4" />
-              </video>
-            ) : (
-              <img
-                src={sport.heroImage}
-                alt={sport.title}
-                width="1920"
-                height="1280"
-                fetchPriority="high"
-                className="w-full h-full object-cover object-center"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = "/images/about-arena.webp";
-                }}
-              />
-            )}
+          <div className="absolute inset-0 z-0 overflow-hidden">
+            <img
+              src={sportHeroBackgroundImages[resolvedSportId] ?? sport.heroImage}
+              alt=""
+              aria-hidden="true"
+              width="1920"
+              height="1280"
+              fetchPriority="high"
+              className={`sport-hero-background-image w-full h-full object-cover object-top ${resolvedSportId === "pickleball" ? "sport-hero-background-image--portrait" : ""}`}
+              style={{ filter: "brightness(var(--hero-brightness))" }}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = "/images/about-arena.webp";
+              }}
+            />
 
             <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/60 to-transparent z-10" />
           </div>
 
-          <div className="container mx-auto px-6 relative z-10">
+          <SportHeroObjects
+            sources={heroObjectSources}
+          />
 
-            {/* BACK BUTTON */}
+          <motion.button
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.45, delay: 0.15 }}
+            onClick={() => navigate(-1)}
+            className="absolute left-6 top-28 z-20 flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-[var(--text-primary)]/80 transition-colors hover:text-primary md:left-12"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back
+          </motion.button>
 
-            <motion.button
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              onClick={() => navigate(-1)}
-              className="flex items-center gap-2 text-[var(--text-primary)]/80 hover:text-primary mb-8 transition-colors text-sm uppercase tracking-widest font-bold"
-            >
-              <ArrowLeft className="w-4 h-4" />
-
-              Back
-            </motion.button>
-
-            {/* HERO TEXT */}
-
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={staggerContainer}
-              className="max-w-3xl"
-            >
-              <motion.span
-                variants={fadeIn}
-                className="text-primary font-bold tracking-[0.3em] uppercase text-sm block mb-3"
-              >
-                {sport.subtitle}
-              </motion.span>
-
-              <motion.h1
-                variants={fadeIn}
-                className="text-5xl md:text-7xl font-black uppercase text-[var(--text-primary)] tracking-tight mb-6 leading-[1.3]"
-              >
-                {sport.title}
-              </motion.h1>
-            </motion.div>
-
-          </div>
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, clipPath: "inset(0 50% 0 50%)", y: 14 }}
+            animate={{ opacity: 1, clipPath: "inset(0 0% 0 0%)", y: 0 }}
+            transition={prefersReducedMotion ? { duration: 0 } : { opacity: { duration: 0.55, delay: 1.12 }, clipPath: { duration: 0.8, delay: 1.05, ease: [0.22, 1, 0.36, 1] }, y: { duration: 0.65, delay: 1.05, ease: "easeOut" } }}
+            className={`absolute left-1/2 top-[58%] z-10 w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 px-5 text-center ${heroObjectSources.length === 1 ? "md:top-[65%]" : "md:top-[58%]"} md:px-8`}
+          >
+            <span className="mb-3 block text-sm font-bold uppercase tracking-[0.3em] text-primary sm:mb-4 sm:text-base">
+              {sport.subtitle}
+            </span>
+            <h1 className="mx-auto mb-0 w-full text-balance break-words text-[clamp(2.25rem,9vw,5rem)] font-black uppercase leading-[1.2] tracking-tight text-[var(--text-primary)] md:text-7xl lg:text-8xl">
+              {sport.title}
+            </h1>
+          </motion.div>
         </section>
 
         {/* =================================================
             CONTENT
             ================================================= */}
 
-        <section className="py-20 bg-[var(--bg-primary)]">
-
+        <section className="bg-[var(--bg-primary)] py-20 md:py-28">
           <div className="container mx-auto px-6">
-
-            <div className="flex flex-col lg:flex-row gap-16">
-
-              {/* ===========================================
-                  LEFT: DESCRIPTION & FEATURES
-                  =========================================== */}
-
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.65fr)] lg:gap-16">
               <motion.div
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={staggerContainer}
-                className="flex-1"
+                className="min-w-0"
               >
-
-                <motion.h2
-                  variants={fadeIn}
-                  className="text-3xl font-extrabold uppercase text-[var(--text-primary)] mb-6 leading-[1.3]"
-                >
+                <motion.span variants={fadeIn} className="mb-4 block text-xs font-bold uppercase tracking-[0.32em] text-primary">
+                  {sport.subtitle}
+                </motion.span>
+                <motion.h2 variants={fadeIn} className="mb-6 text-3xl font-extrabold uppercase leading-[1.15] text-[var(--text-primary)] md:text-5xl">
                   About the Program
                 </motion.h2>
-
-                <motion.p
-                  variants={fadeIn}
-                  className="text-[var(--text-muted)] text-lg leading-relaxed mb-10"
-                >
-                  {renderKeyword(
-                    sport.description,
-                    sport.seoKeyword
-                  )}
+                <motion.p variants={fadeIn} className="mb-12 max-w-3xl text-lg leading-relaxed text-[var(--text-muted)] md:text-xl">
+                  {renderKeyword(sport.description, sport.seoKeyword)}
                 </motion.p>
 
-                <motion.h3
-                  variants={fadeIn}
-                  className="text-xl font-bold uppercase tracking-wide text-[var(--text-primary)] mb-6"
-                >
-                  Program Highlights
-                </motion.h3>
-
-                <motion.div
-                  variants={fadeIn}
-                  className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10"
-                >
-                  {sport.features.map(
-                    (feature: string, idx: number) => (
-                      <div
-                        key={idx}
-                        className="flex items-start gap-3 p-4 bg-[var(--bg-secondary)] border border-[var(--border-light)]"
-                      >
-                        <CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-
-                        <span className="text-[var(--text-muted)] font-medium text-sm">
-                          {feature}
-                        </span>
-                      </div>
-                    )
-                  )}
-                </motion.div>
-
-              </motion.div>
-
-              {/* ===========================================
-                  RIGHT: INFO CARD & BOOKING
-                  =========================================== */}
-
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  x: 30,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  x: 0,
-                }}
-                viewport={{ once: true }}
-                className="w-full lg:w-1/3 flex-shrink-0"
-              >
-
-                <div className="bg-[var(--bg-secondary)] text-[var(--text-primary)] p-8 border border-[var(--border-light)] shadow-2xl sticky top-24">
-
-                  <h3 className="text-2xl font-bold uppercase tracking-wide mb-6">
-                    Program Details
-                  </h3>
-
-                  <div className="space-y-6 mb-8">
-
-                    {/* TIMINGS */}
-
-                    <div className="flex items-start gap-4">
-
-                      <Clock className="w-6 h-6 text-primary" />
-
-                      <div>
-
-                        <p className="text-xs text-[var(--text-muted)] uppercase tracking-widest font-bold mb-1">
-                          Timings
-                        </p>
-
-                        <p className="text-sm font-medium">
-                          Morning: 7:00 AM – 10:00 AM
-                        </p>
-
-                        <p className="text-sm font-medium">
-                          Evening: 5:00 PM – 8:00 PM
-                        </p>
-
-                        <p className="text-[10px] text-primary opacity-60 mt-2 uppercase tracking-widest font-black leading-tight">
-                          * Timings will be changed according
-                          to the season
-                        </p>
-
-                      </div>
-                    </div>
-
-                    {/* COACHING */}
-
-                    <div className="flex items-start gap-4">
-
-                      <Users className="w-6 h-6 text-primary" />
-
-                      <div>
-
-                        <p className="text-xs text-[var(--text-muted)] uppercase tracking-widest font-bold mb-1">
-                          Coaching
-                        </p>
-
-                        <p className="text-sm font-medium">
-                          {sport.coaches}
-                        </p>
-
-                      </div>
-                    </div>
-
+                <motion.div variants={fadeIn}>
+                  <div className="mb-5 flex items-end justify-between gap-4 border-b border-[var(--border-light)] pb-4">
+                    <h3 className="text-xl font-bold uppercase tracking-wide text-[var(--text-primary)] md:text-2xl">
+                      Program Highlights
+                    </h3>
+                    <span className="text-xs font-bold tracking-[0.2em] text-primary">01 — 04</span>
                   </div>
-
-                  <Link
-                    to="/contact"
-                    className="btn-primary"
-                  >
-                    Enquire Now
-                  </Link>
-
-                </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {sport.features.map((feature: string, idx: number) => (
+                      <div key={idx} className="group flex min-h-28 items-start gap-4 border border-[var(--border-light)] bg-[var(--bg-secondary)] p-5 transition-colors duration-300 hover:border-primary/60">
+                        <span className="mt-0.5 font-black tabular-nums text-primary/75">0{idx + 1}</span>
+                        <div>
+                          <CheckCircle className="mb-3 h-5 w-5 text-primary" />
+                          <p className="text-sm font-semibold leading-relaxed text-[var(--text-muted)]">{feature}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
               </motion.div>
 
+              <motion.aside
+                initial={{ opacity: 0, x: 28 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55 }}
+                className="h-fit border border-[var(--border-light)] bg-[var(--bg-secondary)] p-6 md:p-8 lg:sticky lg:top-28"
+              >
+                <div className="mb-7 flex items-center justify-between border-b border-[var(--border-light)] pb-5">
+                  <h3 className="text-2xl font-bold uppercase tracking-wide text-[var(--text-primary)]">Program Details</h3>
+                  <Clock className="h-6 w-6 text-primary" />
+                </div>
+                <div className="mb-7 grid grid-cols-2 gap-3">
+                  <div className="border border-[var(--border-light)] bg-[var(--bg-primary)] p-4">
+                    <span className="mb-2 block text-[10px] font-black uppercase tracking-[0.2em] text-primary">Morning Session</span>
+                    <p className="text-sm font-bold text-[var(--text-primary)]">7:00 AM – 10:00 AM</p>
+                  </div>
+                  <div className="border border-[var(--border-light)] bg-[var(--bg-primary)] p-4">
+                    <span className="mb-2 block text-[10px] font-black uppercase tracking-[0.2em] text-primary">Evening Session</span>
+                    <p className="text-sm font-bold text-[var(--text-primary)]">5:00 PM – 8:00 PM</p>
+                  </div>
+                </div>
+                <p className="mb-7 text-[10px] font-black uppercase leading-relaxed tracking-widest text-primary/70">
+                  * Timings will be changed according to the season
+                </p>
+                <div className="mb-8 flex items-start gap-4 border-t border-[var(--border-light)] pt-6">
+                  <Users className="mt-1 h-5 w-5 shrink-0 text-primary" />
+                  <div>
+                    <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">Coaching</p>
+                    <p className="text-sm font-semibold text-[var(--text-primary)]">{sport.coaches}</p>
+                  </div>
+                </div>
+                <Link to="/contact" className="btn-primary">Enquire Now</Link>
+              </motion.aside>
             </div>
           </div>
         </section>
@@ -1525,30 +1513,40 @@ export default function SportDetail() {
                 </motion.p>
               </motion.div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+              <div className="mx-auto max-w-6xl divide-y divide-[var(--border-light)] border-y border-[var(--border-light)]">
                 {sport.specs.map((spec: any, idx: number) => (
-                  <motion.div
+                  <motion.article
                     key={idx}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: idx * 0.1 }}
-                    className="p-6 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-light)] hover:border-primary/50 transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1 shadow-lg shadow-black/10"
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.55, delay: idx * 0.08 }}
+                    className="grid items-stretch md:grid-cols-2"
                   >
-                    <div>
-                      <div className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-5 group-hover:scale-110 transition-transform">
+                    <figure className={`relative min-h-64 overflow-hidden bg-[var(--bg-primary)] md:min-h-80 ${idx % 2 === 1 ? "md:order-2" : ""}`}>
+                      <img
+                        src={sport.gallery?.[idx % sport.gallery.length] ?? sport.heroImage}
+                        alt={`${sport.title} ${spec.title}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                      <span className="absolute bottom-5 left-5 text-4xl font-black text-white/90 md:text-6xl">0{idx + 1}</span>
+                    </figure>
+                    <div className={`flex flex-col justify-center bg-[var(--bg-primary)] px-6 py-9 md:px-12 md:py-12 ${idx % 2 === 1 ? "md:order-1" : ""}`}>
+                      <div className="mb-6 flex h-12 w-12 items-center justify-center border border-primary/30 bg-primary/10 text-primary">
                         {renderSpecIcon(spec.icon)}
                       </div>
-
-                      <h3 className="text-lg font-bold uppercase text-[var(--text-primary)] mb-2 tracking-wide">
+                      <span className="mb-3 text-[10px] font-black uppercase tracking-[0.28em] text-primary">Details / 0{idx + 1}</span>
+                      <h3 className="mb-4 text-2xl font-black uppercase leading-tight tracking-wide text-[var(--text-primary)] md:text-3xl">
                         {spec.title}
                       </h3>
-
-                      <p className="text-sm text-[var(--text-muted)] leading-relaxed font-normal">
+                      <p className="max-w-xl text-sm leading-7 text-[var(--text-muted)] md:text-base">
                         {spec.description}
                       </p>
                     </div>
-                  </motion.div>
+                  </motion.article>
                 ))}
               </div>
             </div>
@@ -1591,7 +1589,8 @@ export default function SportDetail() {
                 </motion.p>
               </motion.div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+              <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+                <div aria-hidden="true" className="absolute left-[10%] right-[10%] top-6 hidden h-px bg-primary/35 lg:block" />
                 {sport.pathway.map((item: any, idx: number) => (
                   <motion.div
                     key={idx}
@@ -1599,14 +1598,14 @@ export default function SportDetail() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.1 }}
-                    className="p-6 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:border-primary/50 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between hover:-translate-y-1 shadow-lg shadow-black/10"
+                    className="group relative flex flex-col border border-[var(--border-light)] bg-[var(--bg-secondary)] p-6 pt-5 shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 md:p-7"
                   >
-                    <div className="absolute top-0 right-0 w-14 h-14 bg-primary/5 rounded-bl-full flex items-start justify-end p-2.5 text-xs font-black text-primary/40 group-hover:text-primary transition-colors">
-                      0{idx + 1}
+                    <div className="relative z-[1] mb-7 flex h-12 w-12 items-center justify-center rounded-full border border-primary/60 bg-[var(--bg-secondary)] text-sm font-black tabular-nums text-primary shadow-[0_0_0_7px_var(--bg-secondary)]">
+                      {String(idx + 1).padStart(2, "0")}
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-primary mb-2 block">
+                      <span className="mb-2 block text-[10px] font-extrabold uppercase tracking-widest text-primary">
                         {item.tag}
                       </span>
 
@@ -1659,48 +1658,63 @@ export default function SportDetail() {
 
                 </motion.div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-6xl mx-auto">
+                <div className={`mx-auto grid max-w-6xl gap-4 ${sport.gallery.length > 1 ? "lg:grid-cols-12" : "lg:grid-cols-1"}`}>
+                  <motion.figure
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.55 }}
+                    className={`relative overflow-hidden border border-[var(--border-light)] bg-[var(--bg-primary)] ${sport.gallery.length > 1 ? "lg:col-span-7" : "lg:col-span-1"}`}
+                  >
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={sport.gallery[0]}
+                      alt={`${sport.title} Gallery 1`}
+                      width="1600"
+                      height="1067"
+                      className="aspect-[4/3] h-full w-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/images/about-arena.webp";
+                      }}
+                    />
+                    <figcaption className="absolute bottom-0 left-0 right-0 flex items-center justify-between bg-gradient-to-t from-black/80 to-transparent px-5 pb-5 pt-12 text-xs font-bold uppercase tracking-[0.2em] text-white/90">
+                      <span>{sport.title}</span><span>01 / {String(sport.gallery.length).padStart(2, "0")}</span>
+                    </figcaption>
+                  </motion.figure>
 
-                  {sport.gallery.map(
-                    (img: string, idx: number) => (
-                      <motion.div
-                        key={img}
-                        initial={{
-                          opacity: 0,
-                          scale: 0.95,
-                        }}
-                        whileInView={{
-                          opacity: 1,
-                          scale: 1,
-                        }}
-                        viewport={{ once: true }}
-                        transition={{
-                          delay: idx * 0.1,
-                        }}
-                        className="premium-image-hover aspect-square overflow-hidden bg-[var(--bg-primary)] group"
-                      >
-
-                        <img
-                          loading="lazy"
-                          decoding="async"
-                          src={img}
-                          alt={`${sport.title} Gallery ${
-                            idx + 1
-                          }`}
-                          width="1600"
-                          height="1067"
-                          className="w-full h-full object-cover"
-                          onError={(e) => {
-                            e.currentTarget.onerror = null;
-                            e.currentTarget.src =
-                              "/images/about-arena.webp";
-                          }}
-                        />
-
-                      </motion.div>
-                    )
+                  {sport.gallery.length > 1 && (
+                    <div className="grid grid-cols-2 gap-4 lg:col-span-5">
+                      {sport.gallery.slice(1).map((img: string, idx: number) => (
+                        <motion.figure
+                          key={`${img}-${idx}`}
+                          initial={{ opacity: 0, y: 18 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.45, delay: idx * 0.06 }}
+                          className="relative min-h-36 overflow-hidden border border-[var(--border-light)] bg-[var(--bg-primary)]"
+                        >
+                          <img
+                            loading="lazy"
+                            decoding="async"
+                            src={img}
+                            alt={`${sport.title} Gallery ${idx + 2}`}
+                            width="1200"
+                            height="900"
+                            className="h-full min-h-36 w-full object-cover"
+                            onError={(e) => {
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = "/images/about-arena.webp";
+                            }}
+                          />
+                          <figcaption className="absolute bottom-3 right-3 bg-black/75 px-2.5 py-1.5 text-[10px] font-bold tracking-widest text-white">
+                            {String(idx + 2).padStart(2, "0")}
+                          </figcaption>
+                        </motion.figure>
+                      ))}
+                    </div>
                   )}
-
                 </div>
 
               </div>

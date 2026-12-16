@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, Trophy, Users } from "lucide-react";
+import { motion } from "framer-motion";
 
 const UPCOMING_EVENTS = [
   {
@@ -18,32 +19,37 @@ const PAST_HIGHLIGHTS: any[] = [];
 
 export default function Events() {
   return (
-    <div className="pt-20 min-h-screen bg-[var(--bg-primary)]">
+    <div className="min-h-screen bg-[var(--bg-primary)]">
       {/* PAGE HERO */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-12 overflow-hidden bg-grain">
+      <section className="relative flex min-h-screen min-h-[100svh] items-center justify-center overflow-hidden bg-grain pt-24 pb-12">
         <div className="absolute inset-0 z-0">
           <img loading="lazy" 
-            src="/images/events-hero.webp" 
+            src="/images/events-page-hero-bg.webp"
             alt="Zenithh Events" 
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
             style={{ filter: 'brightness(var(--hero-brightness))' }}
           />
-          <div className="absolute inset-0 bg-black/50" />
+          <div className="absolute inset-0 hero-contrast-scrim" />
+          <div className="absolute inset-0 hero-bottom-fade" />
         </div>
         
         <div className="relative z-10 text-center px-6">
-          <span className="text-[var(--color-gold-primary)] font-bold tracking-[0.5em] uppercase text-[10px] block mb-6">TOURNAMENTS · CAMPS · LEAGUES</span>
-          <h1 className="text-3xl md:text-5xl font-black uppercase text-white mb-6">
-            ELITE <span className="text-[var(--color-gold-primary)] italic">COMPETE</span>
-          </h1>
-          <p className="text-white/80 text-lg max-w-2xl mx-auto font-light leading-relaxed">
+          <motion.span initial={{ opacity: 0, translateY: "10px" }} animate={{ opacity: 1, translateY: 0 }} className="text-[var(--color-gold-primary)] font-bold tracking-[0.5em] uppercase text-[10px] block mb-6">TOURNAMENTS · CAMPS · LEAGUES</motion.span>
+          <motion.h1 initial={{ opacity: 0, translateY: "20px" }} animate={{ opacity: 1, translateY: 0 }} transition={{ delay: 0.1 }} className="text-3xl md:text-5xl font-black uppercase text-white mb-6">
+            <span className="block sm:inline">ELITE</span><span className="mt-2 block sm:mt-0 sm:ml-4 sm:inline text-[var(--color-gold-primary)] italic">COMPETE</span>
+          </motion.h1>
+          <motion.p initial={{ opacity: 0, translateY: "20px" }} animate={{ opacity: 1, translateY: 0 }} transition={{ delay: 0.2 }} className="text-white/80 text-lg max-w-2xl mx-auto font-light leading-relaxed">
             Where Champions Compete & Legends are Born. Immerse yourself in the arena.
-          </p>
+          </motion.p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScxSW3CxICNVxvRtKCAJnJFk1FDjap4rkQ9vcBOS_fo0JJ9Gg/viewform?usp=header" target="_blank" rel="noopener noreferrer" className="btn-primary min-h-11 justify-center text-center">REGISTER INTEREST</a>
+            <a href="#upcoming-events" className="btn-secondary min-h-11 justify-center text-center">VIEW EVENTS</a>
+          </div>
         </div>
       </section>
 
       {/* UPCOMING EVENTS */}
-      <section className="py-24 bg-[var(--bg-primary)]">
+      <section id="upcoming-events" className="scroll-mt-24 py-24 bg-[var(--bg-primary)]">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-[1400px] mx-auto">
             {UPCOMING_EVENTS.map((event, i) => (

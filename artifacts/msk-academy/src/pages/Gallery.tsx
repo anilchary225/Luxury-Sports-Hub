@@ -1,8 +1,11 @@
 import React, { useState } from "react";
 import { X, Play } from "lucide-react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 
 interface GalleryItem {
   src: string;
+  poster?: string;
   fallbackSrc?: string;
   caption: string;
   category: string;
@@ -29,6 +32,7 @@ const GALLERY_IMAGES: GalleryItem[] = [
   { src: "/videos/volleyball-boys.webm", caption: "Boys Volleyball Spiking & Rally", category: "Arena", type: "video" },
   { src: "/videos/handball-1.webm", caption: "Handball Match Fast Break", category: "Arena", type: "video" },
   { src: "/videos/handball-2.webm", caption: "Handball Goal Attack Drill", category: "Arena", type: "video" },
+  { src: "/videos/grand-opening-badminton.webm", poster: "/images/grand-opening-badminton-poster.webp", caption: "Grand Opening of the Badminton Courts", category: "Events", type: "video" },
 
   // Cricket
   { src: "/images/cricket-card.webp", caption: "Premium Cricket Nets", category: "Cricket" },
@@ -60,7 +64,6 @@ const GALLERY_IMAGES: GalleryItem[] = [
   // Recreation
   { src: "/images/gallery-foosball-1.webp", caption: "Tournament Foosball Table", category: "Recreation" },
   { src: "/images/gallery-foosball-2.webp", caption: "Foosball Action Shot", category: "Recreation" },
-  { src: "/images/gallery-foosball-3.webp", caption: "Foosball Players Lounge", category: "Recreation" },
   { src: "/images/gallery-foosball-4.webp", caption: "Foosball Table Setup", category: "Recreation" },
   { src: "/images/gallery-foosball-5.webp", caption: "Foosball Tournament Match", category: "Recreation" },
   { src: "/images/gallery-airhockey-1.webp", caption: "High-Speed Air Hockey Zone", category: "Recreation" },
@@ -71,6 +74,12 @@ const GALLERY_IMAGES: GalleryItem[] = [
   { src: "/images/DLP03633.webp", caption: "Bridge Course Visit 3", category: "Events" },
 
   // Videos
+  { src: "/videos/zenithh-post-20.webm", poster: "/images/zenithh-post-20-poster.webp", caption: "Zenithh Post 20", category: "Videos", type: "video" },
+  { src: "/videos/zenithh-post-21.webm", poster: "/images/zenithh-post-21-poster.webp", caption: "Zenithh Post 21", category: "Videos", type: "video" },
+  { src: "/videos/zenithh-post-22.webm", poster: "/images/zenithh-post-22-poster.webp", caption: "Zenithh Post 22", category: "Videos", type: "video" },
+  { src: "/videos/zenithh-post-23.webm", poster: "/images/zenithh-post-23-poster.webp", caption: "Zenithh Post 23", category: "Videos", type: "video" },
+  { src: "/videos/zenithh-post-24.webm", poster: "/images/zenithh-post-24-poster.webp", caption: "Zenithh Post 24", category: "Videos", type: "video" },
+  { src: "/videos/zenithh-post-26.webm", poster: "/images/zenithh-post-26-poster.webp", caption: "Zenithh Post 26", category: "Videos", type: "video" },
   { src: "/videos/C0010.webm", caption: "Bridge Course Video 1", category: "Videos", type: "video" },
   { src: "/videos/C0011.webm", caption: "Bridge Course Video 2", category: "Videos", type: "video" },
   { src: "/videos/C0013.webm", caption: "Bridge Course Video 3", category: "Videos", type: "video" },
@@ -93,6 +102,7 @@ const GalleryImageItem = ({ image, onOpenLightbox }: { image: GalleryItem, onOpe
         <div className="relative">
           <video
             className="w-full h-auto object-cover"
+            poster={image.poster}
             muted
             loop
             playsInline
@@ -145,31 +155,36 @@ export default function Gallery() {
       : GALLERY_IMAGES.filter(img => img.category === activeCategory);
 
   return (
-    <div className="pt-20 min-h-screen bg-[var(--bg-primary)]">
+    <div className="min-h-screen bg-[var(--bg-primary)]">
       {/* PAGE HERO */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-12 overflow-hidden bg-grain">
+      <section className="relative flex min-h-screen min-h-[100svh] items-center justify-center overflow-hidden bg-grain pt-24 pb-12">
         <div className="absolute inset-0 z-0">
           <img loading="lazy" 
-            src="/images/gallery-hero.webp" 
+            src="/images/gallery-page-hero-bg.webp"
             alt="Zenithh Gallery" 
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
             style={{ filter: 'brightness(var(--hero-brightness))' }}
           />
-          <div className="absolute inset-0 bg-black/50" />
+          <div className="absolute inset-0 hero-contrast-scrim" />
+          <div className="absolute inset-0 hero-bottom-fade" />
         </div>
         <div className="relative z-10 text-center px-6">
-          <span className="text-[var(--color-gold-primary)] font-bold tracking-[0.5em] uppercase text-[10px] block mb-6">VISUAL PORTFOLIO</span>
-          <h1 className="text-3xl md:text-5xl font-black uppercase text-white mb-6">
-            ELITE <span className="text-[var(--color-gold-primary)] italic">VIEW</span>
-          </h1>
-          <p className="text-white/80 text-lg max-w-xl mx-auto font-light leading-relaxed">
+          <motion.span initial={{ opacity: 0, translateY: "10px" }} animate={{ opacity: 1, translateY: 0 }} className="text-[var(--color-gold-primary)] font-bold tracking-[0.5em] uppercase text-[10px] block mb-6">VISUAL PORTFOLIO</motion.span>
+          <motion.h1 initial={{ opacity: 0, translateY: "20px" }} animate={{ opacity: 1, translateY: 0 }} transition={{ delay: 0.1 }} className="text-3xl md:text-5xl font-black uppercase text-white mb-6">
+            <span className="block sm:inline">ELITE</span><span className="mt-2 block sm:mt-0 sm:ml-4 sm:inline text-[var(--color-gold-primary)] italic">VIEW</span>
+          </motion.h1>
+          <motion.p initial={{ opacity: 0, translateY: "20px" }} animate={{ opacity: 1, translateY: 0 }} transition={{ delay: 0.2 }} className="text-white/80 text-lg max-w-xl mx-auto font-light leading-relaxed">
             A window into Hyderabad's most sophisticated multi-sport environment.
-          </p>
+          </motion.p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <Link to="/sports" className="btn-primary min-h-11 justify-center text-center">EXPLORE SPORTS</Link>
+            <Link to="/contact" className="btn-secondary min-h-11 justify-center text-center">CONTACT THE ARENA</Link>
+          </div>
         </div>
       </section>
 
       {/* FILTER */}
-      <section className="py-12 bg-[var(--bg-secondary)] border-y border-[var(--border-light)] sticky top-20 z-40">
+      <section id="gallery-filters" className="py-12 bg-[var(--bg-secondary)] border-y border-[var(--border-light)] sticky top-20 z-40">
         <div className="container mx-auto px-6">
           <div className="flex flex-wrap justify-center gap-6 md:gap-12">
             {CATEGORIES.map((cat) => (
@@ -214,6 +229,7 @@ export default function Gallery() {
             <video
               key={filteredImages[lightbox].src}
               className="max-w-full max-h-[85vh] shadow-2xl outline-none"
+              poster={filteredImages[lightbox].poster}
               controls
               autoPlay
               playsInline

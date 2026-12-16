@@ -53,6 +53,7 @@ export default function Footer() {
               { label: "Elite Coaches", path: "/coaches" },
               { label: "Infrastructure", path: "/facilities" },
               { label: "Tournaments", path: "/events" },
+              { label: "Blogs", path: "/blogs" },
               { label: "Arena Gallery", path: "/gallery" },
               { label: "Membership", path: "/contact" }
             ].map((link) => (
