@@ -10,7 +10,7 @@ const UPCOMING_EVENTS = [
     date: "TBA",
     sport: "All",
     desc: "Exciting new tournaments and camps are currently being planned. Stay tuned for new updates!",
-    img: "/images/about-arena.webp",
+    img: "/images/grand-opening-badminton-poster.webp",
     badge: "Coming Soon"
   }
 ];

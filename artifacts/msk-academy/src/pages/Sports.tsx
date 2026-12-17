@@ -137,7 +137,7 @@ const SPORTS = [
     id: "cricket",
     title: "Cricket",
     seoKeyword: "box cricket near me miyapur",
-    img: "/images/cricket-card.webp",
+    img: "/images/home-sport-cricket-portrait.webp",
     tagline: "The Home of Elite Cricket Coaching in Hyderabad",
     description:
       "Cricket is more than just a sport in India - it is a passion and a life-defining dream. At Zenithh Sports Arena, we channel that passion into precision performance. Our professional net facilities and structured performance pathways transform every aspiring cricketer into a confident, competition-ready athlete. Players searching for box cricket near me miyapur can enjoy quality turf practice, training, and competitive sessions at Zenithh. Our box cricket near me miyapur experience is designed for friends, teams, and aspiring players.",
@@ -170,7 +170,7 @@ const SPORTS = [
     id: "pickleball",
     title: "Pickleball",
     seoKeyword: "Pickleball court near me Miyapur",
-    img: "/images/pickleball.webp",
+    img: "/images/home-sport-pickleball-portrait.webp",
     tagline: "The Fastest Growing Sport in Hyderabad",
     description:
       "A dynamic sport brilliantly blending tennis, badminton, and table tennis - played on a badminton-sized court with a solid paddle and a perforated plastic ball. At Zenithh Sports Arena, we have built one of Hyderabad's premier pickleball training facilities to meet the rapidly growing demand for professional coaching. Players searching for Pickleball court near me Miyapur can enjoy professional facilities and structured play at Zenithh. Our Pickleball court near me Miyapur experience is suitable for recreational and competitive players.",
@@ -203,7 +203,7 @@ const SPORTS = [
     id: "volleyball",
     title: "Volleyball",
     seoKeyword: "Volleyball Court Near Me Miyapur",
-    img: "/images/volleyball.webp",
+    img: "/images/home-sport-volleyball-portrait.webp",
     tagline: "Build Your Volleyball Game with Zenithh",
     description:
       "Volleyball demands explosive athleticism, razor-sharp reflexes, and seamless teamwork. At Zenithh Sports Arena Hyderabad, our volleyball training program develops all these qualities - from grassroots beginners to competitive players targeting district and state representation. If you are searching for Volleyball Court Near Me Miyapur, Zenithh offers quality facilities for practice, matches, and team sessions. Our Volleyball Court Near Me Miyapur experience is designed for players of different skill levels.",
@@ -236,7 +236,7 @@ const SPORTS = [
     id: "chess",
     title: "Chess",
     seoKeyword: "Chess Club Near Me Miyapur",
-    img: "/images/chess.webp",
+    img: "/images/home-sport-chess-portrait.webp",
     tagline: "Develop Strategic Brilliance at Zenithh",
     description:
       "Chess is the ultimate test of strategic thinking, patience, and mental discipline. At Zenithh Sports Arena, our chess program develops cognitive excellence - from opening theory and tactical patterns to endgame mastery - helping students compete at scholastic, collegiate, and competitive levels. For anyone searching for Chess Club Near Me Miyapur, Zenithh provides an engaging environment for practice and competitive play. Our Chess Club Near Me Miyapur experience supports beginners through serious players.",
@@ -269,7 +269,7 @@ const SPORTS = [
     id: "zumba",
     title: "Zumba",
     seoKeyword: "Zumba Studio Near Me",
-    img: "/images/zumba-card.webp",
+    img: "/images/home-sport-zumba-portrait.webp",
     tagline: "Dance, Fitness & Energy - All in One",
     description:
       "Zumba at Zenithh Sports Arena is where fitness meets dance in the most energizing way possible. Our certified Zumba instructors combine Latin-inspired dance rhythms with aerobic exercise principles to deliver high-energy sessions that improve fitness, coordination, and mental well-being. If you are searching for a Zumba Studio Near Me, Zenithh offers energetic sessions in an engaging environment. Our Zumba Studio Near Me classes are designed for different fitness levels.",
@@ -302,7 +302,7 @@ const SPORTS = [
     id: "table-tennis",
     title: "Table Tennis",
     seoKeyword: "Table Tennis Court Near Me Miyapur",
-    img: "/images/table-tennis.webp",
+    img: "/images/home-sport-table-tennis-portrait.webp",
     tagline: "Precision, Speed & Reflexes Perfected",
     description:
       "Table Tennis at Zenithh Sports Arena is coached to a high competitive standard. Our professional tables, certified coaches, and structured training methodology develop players who can compete from club level all the way to collegiate and state competitions. Players searching for Table Tennis Court Near Me Miyapur can train and play at Zenithh with quality facilities. Our Table Tennis Court Near Me Miyapur experience is suitable for casual players and competitive athletes.",
@@ -335,7 +335,7 @@ const SPORTS = [
     id: "foosball",
     title: "Foosball",
     seoKeyword: "Foosball Near Me Miyapur",
-    img: "/images/foosball.webp",
+    img: "/images/home-sport-foosball-portrait.webp",
     tagline: "Competitive Table Football at Its Best",
     description:
       "Foosball (table football) at Zenithh Sports Arena goes beyond casual recreation. We coach the technical skills, strategic thinking, and reflexive control that competitive foosball demands - making it a serious sport within our multi-sport facility. If you are searching for Foosball Near Me Miyapur, Zenithh offers an exciting indoor gaming experience. Our Foosball Near Me Miyapur sessions are ideal for friends, groups, and competitive fun.",
@@ -368,7 +368,7 @@ const SPORTS = [
     id: "carrom",
     title: "Carrom",
     seoKeyword: "Indoor Games Near Me Miyapur",
-    img: "/images/carroms.webp",
+    img: "/images/home-sport-carrom-portrait.webp",
     tagline: "Master India's Beloved Board Sport",
     description:
       "Carrom is one of India's most beloved traditional sports - a game of precision, angles, and strategic thinking. At Zenithh Sports Arena, our carrom program provides professional coaching on competition-grade boards, helping players develop the accuracy, technique, and tactical awareness needed for high-level competitive play. If you are searching for Indoor Games Near Me Miyapur, Zenithh offers chess, carrom, foosball, table tennis and more. Our Indoor Games Near Me Miyapur experience is ideal for friends, families, and players.",
@@ -401,7 +401,7 @@ const SPORTS = [
     id: "air-hockey",
     title: "Astro Air Hockey Arcade",
     seoKeyword: "Air Hockey Table Near Me Miyapur",
-    img: "/images/air-hockey.webp",
+    img: "/images/home-sport-air-hockey-portrait.webp",
     tagline: "Lightning Reflexes. Unstoppable Action.",
     description:
       "Zenithh Sports Arena's Astro Air Hockey Arcade brings one of the most thrilling arcade sports experiences to Hyderabad. Fast-paced, reflex-driven, and endlessly competitive - our air hockey setup provides the ultimate recreational sports experience alongside our elite training programs. If you are searching for Air Hockey Table Near Me Miyapur, Zenithh offers an exciting indoor gaming experience. Our Air Hockey Table Near Me Miyapur sessions are ideal for friends, families, and groups.",
@@ -430,7 +430,7 @@ const SPORTS = [
     id: "vr-cricket",
     title: "VR Cricket",
     seoKeyword: "VR Cricket Game Near Me Miyapur",
-    img: "/images/vr-cricket-card.webp",
+    img: "/images/home-sport-vr-cricket-portrait.webp",
     tagline: "Immersive Virtual Reality Cricket Experience",
     description:
       "Step into the ultimate virtual reality cricket experience at Zenithh Sports Arena. Face international-level pacers and spinners in hyper-realistic stadiums using state-of-the-art VR technology. Perfect for honing your reflexes, shot selection, and match awareness in a fully controlled digital environment. Players searching for VR Cricket Game Near Me Miyapur can experience immersive cricket at Zenithh. Our VR Cricket Game Near Me Miyapur experience is ideal for friends and family looking for interactive entertainment.",
@@ -459,7 +459,7 @@ const SPORTS = [
     id: "badminton-outdoor",
     title: "Badminton Outdoor",
     seoKeyword: "Badminton Court Near Me Miyapur",
-    img: "/images/badminton-card.webp",
+    img: "/images/home-sport-badminton-portrait.webp",
     tagline: "High-Energy Outdoor Badminton Action",
     description:
       "Experience the thrill of outdoor badminton at Zenithh Sports Arena. Specifically designed for all-weather recreational and competitive play, our outdoor badminton courts offer an exhilarating environment to improve fitness, agility, and racquet skills under the open sky. Players searching for Badminton Court Near Me Miyapur can book quality badminton sessions at Zenithh. Our Badminton Court Near Me Miyapur facility is suitable for friends, teams, and players.",

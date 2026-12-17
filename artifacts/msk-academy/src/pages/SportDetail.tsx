@@ -252,9 +252,6 @@ const SPORT_DETAILS: Record<string, any> = {
       "/images/cricket-1_copy1.webp",
       "/images/cricket-2_copy1.webp",
       "/images/cricket-3_copy1.webp",
-      "/images/cricket-1.webp",
-      "/images/cricket-2.webp",
-      "/images/cricket-3.webp",
     ],
     videos: [
       "/videos/C0010.webm",
@@ -348,8 +345,6 @@ const SPORT_DETAILS: Record<string, any> = {
       "/images/pickle-ball-1.webp",
       "/images/pickle-ball-2.webp",
       "/images/pickle-ball-3.webp",
-      "/images/gallery-pickle-1.webp",
-      "/images/pickle-ball.webp",
     ],
   },
 
@@ -430,11 +425,6 @@ const SPORT_DETAILS: Record<string, any> = {
       "/images/volley-ball-1.webp",
       "/images/volley-ball-2.webp",
       "/images/volley-ball-3.webp",
-      "/images/gallery-volley-1.webp",
-      "/images/gallery-volley-2.webp",
-      "/images/gallery-volley-3.webp",
-      "/images/volleyball-action-1.webp",
-      "/images/volleyball-action-2.webp",
     ],
     videos: [
       "/videos/volleyball-boys.webm",
@@ -515,7 +505,6 @@ const SPORT_DETAILS: Record<string, any> = {
     schedule: "Morning: 7 AM – 10 AM, Evening: 5 PM – 8 PM",
     coaches: "FIDE Rated Masters",
     gallery: [
-      "/images/gallery-chess-1.webp",
       "/images/chess-academy-board.webp",
     ],
   },

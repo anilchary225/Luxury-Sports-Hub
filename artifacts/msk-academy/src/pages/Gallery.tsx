@@ -32,7 +32,7 @@ const GALLERY_IMAGES: GalleryItem[] = [
   { src: "/videos/volleyball-boys.webm", caption: "Boys Volleyball Spiking & Rally", category: "Arena", type: "video" },
   { src: "/videos/handball-1.webm", caption: "Handball Match Fast Break", category: "Arena", type: "video" },
   { src: "/videos/handball-2.webm", caption: "Handball Goal Attack Drill", category: "Arena", type: "video" },
-  { src: "/videos/grand-opening-badminton.webm", poster: "/images/grand-opening-badminton-poster.webp", caption: "Grand Opening of the Badminton Courts", category: "Events", type: "video" },
+  { src: "/videos/grand-opening-badminton.webm", poster: "/images/grand-opening-badminton-video-poster.webp", caption: "Grand Opening of the Badminton Courts", category: "Events", type: "video" },
 
   // Cricket
   { src: "/images/cricket-card.webp", caption: "Premium Cricket Nets", category: "Cricket" },

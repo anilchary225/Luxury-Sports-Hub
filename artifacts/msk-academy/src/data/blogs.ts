@@ -31,7 +31,7 @@ export const BLOGS: BlogArticle[] = [
       "Best Sports Hub near Miyapur",
       "Cricket Academy in Hyderabad"
     ],
-    "image": "/images/about-arena.webp",
+    "image": "/images/events-hero.webp",
     "intro": [
       {
         "type": "paragraph",
@@ -339,7 +339,7 @@ export const BLOGS: BlogArticle[] = [
       "MSK Prasad International Cricket Academy",
       "Cricket Academy in Hyderabad"
     ],
-    "image": "/images/events-hero.webp",
+    "image": "/images/about-hero.webp",
     "intro": [
       {
         "type": "paragraph",
@@ -844,7 +844,7 @@ export const BLOGS: BlogArticle[] = [
       "Pickleball Hyderabad",
       "Sports Village Hyderabad"
     ],
-    "image": "/images/about-hero.webp",
+    "image": "/images/gallery-pickle-1.webp",
     "intro": [
       {
         "type": "paragraph",
