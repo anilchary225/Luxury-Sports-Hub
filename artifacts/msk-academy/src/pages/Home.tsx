@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import SEO from "@/components/SEO";
 import FAQSection, { FAQItem } from "@/components/FAQSection";
+import VideoHighlights from "@/components/VideoHighlights";
 
 /**
  * Lightweight animated number counter.
@@ -422,6 +423,16 @@ export default function Home() {
             </motion.div>
           </div>
         </section>
+
+        <VideoHighlights
+          eyebrow="Inside Zenithh"
+          title="The Arena in Action"
+          videos={[
+            { src: "/videos/cricket-boys-1.webm", title: "Cricket Training", poster: "/images/cricket-1.webp" },
+            { src: "/videos/volleyball-boys.webm", title: "Volleyball Rally", poster: "/images/volley-ball-1.webp" },
+            { src: "/videos/handball-2.webm", title: "Handball in Motion", poster: "/images/handball-2.webp" },
+          ]}
+        />
 
         {/* ═══ SPORTS GRID ═══ */}
 

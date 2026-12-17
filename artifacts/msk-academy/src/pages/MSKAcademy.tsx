@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { motion, Variants } from "framer-motion";
 import SEO from "../components/SEO";
+import VideoHighlights from "../components/VideoHighlights";
 import { Link } from "react-router-dom";
 import {
   Zap,
@@ -560,6 +561,16 @@ useEffect(() => {
           </div>
         </div>
       </section>
+
+      <VideoHighlights
+        eyebrow="From the nets"
+        title="Training in Action"
+        videos={[
+          { src: "/videos/cricket-boys-1.webm", title: "Match Practice", poster: "/images/cricket-1.webp" },
+          { src: "/videos/girls-cricket-2.webm", title: "Fielding Practice", poster: "/images/cricket-2.webp" },
+          { src: "/videos/cricket-boys-3.webm", title: "Intensive Training", poster: "/images/cricket-3.webp" },
+        ]}
+      />
 
       {/* ═══ PART 8: REGISTRATIONS SECTION (High Priority CTA) ═══ */}
       <section className="py-24 bg-[var(--color-gold-primary)] relative overflow-hidden">

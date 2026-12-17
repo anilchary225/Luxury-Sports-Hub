@@ -60,8 +60,11 @@ const GALLERY_IMAGES: GalleryItem[] = [
   { src: "/images/gallery-carroms-1.webp", caption: "Carrom Board Focus", category: "Indoor Sports" },
   { src: "/images/gallery-carroms-2.webp", caption: "Carrom Coins Arrangement", category: "Indoor Sports" },
   { src: "/images/zumba-card.webp", caption: "Zumba & Fitness Studio", category: "Indoor Sports" },
+  { src: "/images/zumba-studio.webp", caption: "Zumba Studio Training Floor", category: "Indoor Sports" },
 
   // Recreation
+  { src: "/images/gallery-vr-cricket.webp", caption: "VR Cricket Simulator Session", category: "Recreation" },
+  { src: "/images/vr-cricket-card.webp", caption: "VR Cricket Batting Simulator", category: "Recreation" },
   { src: "/images/gallery-foosball-1.webp", caption: "Tournament Foosball Table", category: "Recreation" },
   { src: "/images/gallery-foosball-2.webp", caption: "Foosball Action Shot", category: "Recreation" },
   { src: "/images/gallery-foosball-4.webp", caption: "Foosball Table Setup", category: "Recreation" },

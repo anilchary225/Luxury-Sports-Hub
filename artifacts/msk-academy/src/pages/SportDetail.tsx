@@ -353,7 +353,7 @@ const SPORT_DETAILS: Record<string, any> = {
     seoKeyword: "Volleyball Court Near Me Miyapur",
     subtitle: "Professional Volleyball Arena",
     heroImage: "/images/volley-ball-1.webp",
-    heroVideo: "/videos/volleyball-drone-hero.mp4",
+    heroVideo: "/videos/volleyball-drone-hero.webm",
 
     description:
       "Spike, set, and serve in our state-of-the-art volleyball arena. Designed to international standards, our courts are perfect for rigorous training sessions, casual games, and competitive leagues. If you are searching for Volleyball Court Near Me Miyapur, Zenithh offers quality facilities, exciting games, and easy booking. Book your Volleyball Court Near Me Miyapur experience at Zenithh Sports Arena today.",
@@ -428,7 +428,7 @@ const SPORT_DETAILS: Record<string, any> = {
     ],
     videos: [
       "/videos/volleyball-boys.webm",
-      "/videos/volleyball-drone-hero.mp4",
+      "/videos/volleyball-drone-hero.webm",
     ],
   },
 
@@ -505,7 +505,7 @@ const SPORT_DETAILS: Record<string, any> = {
     schedule: "Morning: 7 AM – 10 AM, Evening: 5 PM – 8 PM",
     coaches: "FIDE Rated Masters",
     gallery: [
-      "/images/chess-academy-board.webp",
+      "/images/gallery-chess-1.webp",
     ],
   },
 
@@ -975,7 +975,7 @@ const SPORT_DETAILS: Record<string, any> = {
     schedule: "Morning: 7 AM – 10 AM, Evening: 5 PM – 8 PM",
     coaches: "VR Training Specialists",
     gallery: [
-      "/images/vr-cricket-station.webp",
+      "/images/gallery-vr-cricket.webp",
     ],
   },
 
@@ -1057,6 +1057,7 @@ const SPORT_DETAILS: Record<string, any> = {
       "/images/badminton-1.webp",
       "/images/badminton-2.webp",
     ],
+    videos: ["/videos/grand-opening-badminton.webm"],
   },
 };
 
@@ -1119,6 +1120,75 @@ const sportHeroBackgroundImages: Record<string, string> = {
   "air-hockey": "/images/sport-hero-backgrounds-webp/air-hockey.webp",
   "vr-cricket": "/images/sport-hero-backgrounds-webp/vr-cricket.webp",
   "badminton-outdoor": "/images/sport-hero-backgrounds-webp/badminton.webp",
+};
+
+const worldClassSetupImages: Record<string, string[]> = {
+  cricket: [
+    "/images/cricket-card.webp",
+    "/images/world-class-setup/cricket-bowling-machine.webp",
+    "/images/world-class-setup/cricket-video-analysis-bay.webp",
+    "/images/world-class-setup/cricket-floodlights.webp",
+  ],
+  pickleball: [
+    "/images/gallery-pickle-1.webp",
+    "/images/world-class-setup/pickleball-surface.webp",
+    "/images/world-class-setup/pickleball-net-post.webp",
+    "/images/world-class-setup/pickleball-court-lighting.webp",
+  ],
+  volleyball: [
+    "/images/gallery-volley-3.webp",
+    "/images/gallery-volley-1.webp",
+    "/images/gallery-volley-2.webp",
+    "/images/gallery-volley-5.webp",
+  ],
+  chess: [
+    "/images/gallery-chess-1.webp",
+    "/images/world-class-setup/chess-acoustic-zone.webp",
+    "/images/world-class-setup/chess-demo-board.webp",
+    "/images/world-class-setup/chess-digital-library.webp",
+  ],
+  zumba: [
+    "/images/zumba-studio.webp",
+    "/images/zumba-card.webp",
+    "/images/world-class-setup/zumba-sound-system.webp",
+    "/images/world-class-setup/zumba-ventilation.webp",
+  ],
+  "table-tennis": [
+    "/images/gallery-tabletennis-1.webp",
+    "/images/world-class-setup/table-tennis-robot-feeder.webp",
+    "/images/world-class-setup/table-tennis-lighting.webp",
+    "/images/world-class-setup/table-tennis-court-matting.webp",
+  ],
+  foosball: [
+    "/images/gallery-foosball-1.webp",
+    "/images/gallery-foosball-4.webp",
+    "/images/gallery-foosball-2.webp",
+    "/images/gallery-foosball-5.webp",
+  ],
+  carrom: [
+    "/images/gallery-carroms-1.webp",
+    "/images/world-class-setup/carrom-lighting.webp",
+    "/images/gallery-carroms-2.webp",
+    "/images/world-class-setup/carrom-seating.webp",
+  ],
+  "air-hockey": [
+    "/images/world-class-setup/air-hockey-table.webp",
+    "/images/world-class-setup/air-hockey-rail.webp",
+    "/images/world-class-setup/air-hockey-scoreboard.webp",
+    "/images/gallery-airhockey-1.webp",
+  ],
+  "vr-cricket": [
+    "/images/world-class-setup/vr-cricket-sensors.webp",
+    "/images/world-class-setup/vr-cricket-haptic-bat.webp",
+    "/images/vr-cricket-card.webp",
+    "/images/world-class-setup/vr-cricket-ai-trajectory.webp",
+  ],
+  "badminton-outdoor": [
+    "/images/world-class-setup/badminton-court.webp",
+    "/images/world-class-setup/badminton-surface.webp",
+    "/images/world-class-setup/badminton-floodlights.webp",
+    "/images/world-class-setup/badminton-net-post.webp",
+  ],
 };
 
 function SportHeroObjects({ sources }: { sources: string[] }) {
@@ -1514,7 +1584,7 @@ export default function SportDetail() {
                   >
                     <figure className={`relative min-h-64 overflow-hidden bg-[var(--bg-primary)] md:min-h-80 ${idx % 2 === 1 ? "md:order-2" : ""}`}>
                       <img
-                        src={sport.gallery?.[idx % sport.gallery.length] ?? sport.heroImage}
+                        src={worldClassSetupImages[resolvedSportId][idx]}
                         alt={`${sport.title} ${spec.title}`}
                         loading="lazy"
                         decoding="async"
